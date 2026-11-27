@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StemDomain Research</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clinical, premium; quiet white space
+   IDEA: a modern stem cell institute website: wide photos, thin rules, spaced capitals
+   PICTURE: full-bleed lab photography; hero slider with bold caps
+   COLOUR and TYPE: white, charcoal #222, StemDomain red accent; Montserrat light caps + Helvetica bold hero
+   LAYOUT: dropdown nav, alternating image/text bands, light-grey footer in four columns */
+:root{color-scheme:light;--bg:#fff;--ink:#222;--mut:#5c5c5c;--soft:#f4f4f4;--line:#dcdcdc;--red:#a6192e;--dark:#252a30}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.75 Montserrat,Arial,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}a{color:var(--ink)}p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,18px)}
+.band{padding:clamp(56px,8vw,110px) 0}.grey{background:var(--soft)}
+.cap{font-weight:400;text-transform:uppercase;letter-spacing:.12em;line-height:1.5;margin:0;font-size:clamp(17px,1.6vw,21px)}
+.ruled{border-left:1px solid #9a9a9a;padding-left:26px}
+.mut{color:var(--mut)}.small{font-size:13.5px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 18px;border:1px solid #333;border-radius:2px;background:transparent;color:#222;font:500 13.5px Montserrat,sans-serif;text-decoration:none;cursor:pointer;width:max-content;transition:background .2s,color .2s}
+.btn:hover{background:#222;color:#fff}.btn .ar{display:inline-flex;width:20px;height:20px;border:1px solid currentColor;border-radius:2px;align-items:center;justify-content:center;font-size:12px}
+.btn.dark{background:#111;color:#fff;border-color:#111;border-radius:30px;padding:10px 30px}.btn.dark:hover{background:var(--red);border-color:var(--red)}
+.btn.light{border-color:#fff;color:#fff}.btn.light:hover{background:#fff;color:#111}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid #eee}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:108px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}.brand img{height:92px;width:auto}
+.brand b{display:block;font-weight:700;font-size:clamp(24px,2.6vw,34px);color:var(--red);letter-spacing:.01em;line-height:1.1}.brand small{display:block;font-size:clamp(11px,1.1vw,15px);letter-spacing:.16em;color:#1e5fa8;text-transform:uppercase;font-weight:600}
+nav.main{display:flex;align-items:center;gap:2px}
+.mi{position:relative}
+.mi>a,.mi>button{display:flex;align-items:center;gap:4px;padding:10px 12px;font:500 13px Montserrat,sans-serif;color:#333;text-decoration:none;background:none;border:0;cursor:pointer;white-space:nowrap;min-height:44px}
+.mi>a:hover,.mi>button:hover,.mi.on>a,.mi.on>button{color:var(--red)}
+.dd{position:absolute;top:100%;left:0;min-width:230px;background:#fff;border:1px solid #e6e6e6;box-shadow:0 12px 30px -16px rgba(0,0,0,.3);padding:8px 0;display:none;z-index:60}
+.dd a{display:block;padding:9px 20px;font-size:13px;color:#333;text-decoration:none}.dd a:hover{background:var(--soft);color:var(--red)}
+@media(hover:hover){.mi:hover .dd{display:block}}.mi.open .dd{display:block}
+.burger{display:none;width:46px;height:46px;border:1px solid var(--line);background:#fff;border-radius:2px;cursor:pointer}
+@media(max-width:600px){.hd{min-height:84px}.brand img{height:66px}nav.main{top:84px!important}.slider{height:calc(100svh - 84px)!important}}
+@media(max-width:1020px){.burger{display:inline-flex;align-items:center;justify-content:center}nav.main{position:absolute;top:108px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;border-bottom:1px solid #e6e6e6;padding:8px max(4vw,18px) 16px;display:none;max-height:calc(100vh - 108px);overflow:auto}nav.main.open{display:flex}.mi>a,.mi>button{width:100%;justify-content:space-between;border-bottom:1px solid #eee;padding:13px 4px}.dd{position:static;box-shadow:none;border:0;padding:0 0 6px 12px}.mi:hover .dd{display:none}.mi.open .dd{display:block}}
+/* pages */
+.page{display:none}.page.on{display:block;animation:fade .5s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+/* slider */
+.slider{position:relative;height:calc(100svh - 108px);min-height:500px;max-height:860px;overflow:hidden;background:#222;color:#fff}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1.2s,visibility 1.2s}.slide.on{opacity:1;visibility:visible}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.slide.on img{animation:kb 7s ease-out forwards}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.09)}}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,.18) 55%,rgba(0,0,0,0))}
+.sc{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;gap:22px;padding-left:clamp(18px,7vw,110px)}
+.sc h1{font:600 clamp(28px,3.8vw,50px)/1.12 "Playfair Display",Georgia,serif;letter-spacing:.005em;max-width:16ch;margin:0;color:rgba(255,255,255,.82);text-shadow:0 2px 16px rgba(0,0,0,.25)}
+.sc>*{opacity:0;transform:translateY(20px)}.slide.on .sc>*{animation:up .9s ease forwards}.slide.on .sc>*:nth-child(2){animation-delay:.25s}
+@keyframes up{to{opacity:1;transform:none}}
+.more{display:inline-flex;align-items:center;min-height:40px;padding:6px 22px;border:1px solid #fff;border-radius:30px;color:#fff;text-decoration:none;font-size:13px;width:max-content}.more:hover{background:#fff;color:#111}
+.arw{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:48px;height:48px;border:0;background:transparent;color:#fff;cursor:pointer;opacity:.8}.arw:hover{opacity:1}.prev{left:8px}.next{right:8px}
+.dots{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:3;display:flex}
+.dots button{width:30px;height:44px;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center}.dots button::before{content:"";width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.5)}.dots button[aria-current=true]::before{background:#fff}
+@media(max-width:700px){.arw{display:none}.slide::after{background:rgba(0,0,0,.42)}}
+@media(prefers-reduced-motion:reduce){.slide,.slide img,.sc>*{animation:none!important;transition:none!important;opacity:1;transform:none}.slide:not(.on){opacity:0}.page.on{animation:none}}
+/* page hero */
+.ph{position:relative;height:clamp(240px,38vw,420px);display:flex;align-items:center;justify-content:center;color:#fff;overflow:hidden;background:#333}
+.ph img,.ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.vph{height:clamp(300px,46vw,520px)}.ph::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35)}
+.ph h1{position:relative;z-index:1;font:400 clamp(24px,3.4vw,40px)/1.3 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;margin:0;padding:0 16px}
+/* split blocks */
+.alt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}
+.alt .tx{padding:clamp(28px,5vw,70px);display:flex;flex-direction:column;gap:20px}
+.alt img{width:100%;height:clamp(280px,32vw,430px);object-fit:cover}
+.alt.rev .tx{order:2}
+@media(max-width:760px){.alt{grid-template-columns:1fr}.alt.rev .tx{order:0}}
+.over{position:relative;min-height:clamp(460px,48vw,600px);display:flex;align-items:center}
+.over>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.obox{position:relative;margin-left:clamp(18px,6vw,90px);max-width:420px;background:rgba(30,32,36,.82);color:#fff;padding:clamp(26px,4vw,44px);display:flex;flex-direction:column;gap:16px}
+.obox ul{margin:0;padding-left:18px;font-size:13.5px;color:#ddd}.obox .mut{color:#ccc}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 46px}
+.num b{display:block;font-weight:400;font-size:clamp(30px,3vw,40px);line-height:1.1}.num i{display:block;height:2px;background:#ddd;margin:12px 0 8px;position:relative}.num i::after{content:"";position:absolute;left:0;top:0;height:2px;width:var(--w,0);background:#222;transition:width 1.4s ease}
+.num span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#777}
+.darkband{background:var(--dark);color:#fff}.darkband .mut{color:#c8ccd1}.darkband .ruled{border-color:#7d8590}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.cards>*{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:30px 26px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
+.cards svg{color:var(--red)}
+.strip{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 40px}
+.badge{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;width:130px}
+.badge b{width:74px;height:74px;border:2px solid #333;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700}
+.badge span{font-size:11.5px;color:#666;line-height:1.4}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:26px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:36px}
+.center{text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}
+.center .cap::after{content:"";display:block;width:30px;height:1px;background:#333;margin:14px auto 0}
+/* team */
+.member{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.member img{width:150px;height:150px;border-radius:50%;object-fit:cover;object-position:top}
+.member h3{margin:6px 0 0;font-size:16px;font-weight:600}.member em{font-style:normal;font-size:13px;color:var(--red);font-weight:500}
+/* portfolio */
+.tools{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.search{flex:1 1 260px;min-height:46px;padding:10px 0;font:15px Montserrat,sans-serif;border:0;border-bottom:1px solid #999;background:transparent}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{min-height:40px;padding:6px 16px;border:1px solid #bbb;background:#fff;font:500 13px Montserrat,sans-serif;cursor:pointer;border-radius:30px;color:#333}
+.chip[aria-pressed=true]{background:#222;color:#fff;border-color:#222}
+.cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.cell{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid #ddd;padding:22px;display:flex;flex-direction:column;gap:6px;background:#fff;transition:border-color .2s,box-shadow .2s}
+.cell:hover{border-color:#222;box-shadow:0 10px 24px -16px rgba(0,0,0,.35)}.cell:focus-visible{outline:2px solid var(--red)}
+.cell small{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#888}.cell b{font-weight:600;font-size:15.5px}.cell span{font-size:12.5px;color:var(--red)}
+/* modal, gallery */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:90}.modal.on{display:flex}
+.box{background:#fff;max-width:600px;width:100%;max-height:90vh;overflow:auto;padding:clamp(24px,4vw,40px);position:relative}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:none;font-size:26px;cursor:pointer}
+dl{display:grid;grid-template-columns:140px 1fr;gap:10px 16px;margin:20px 0;font-size:14px}dt{color:#777}dd{margin:0}
+@media(max-width:520px){dl{grid-template-columns:1fr}}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:8px}
+.gal button{all:unset;cursor:pointer;display:block}.gal img{width:100%;height:230px;object-fit:cover;transition:opacity .2s}.gal button:hover img{opacity:.8}
+.lb img{max-height:78vh;width:auto;margin:auto}
+/* accordions, tables */
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;list-style:none;padding:18px 36px 18px 0;font-weight:500;position:relative}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:24px;font-weight:300}details[open] summary::after{content:"–"}details>div{padding-bottom:20px;color:var(--mut)}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid #bbb}.seg button{min-height:42px;padding:8px 16px;border:0;background:#fff;font:500 13px Montserrat,sans-serif;cursor:pointer}.seg button[aria-pressed=true]{background:#222;color:#fff}
+.bars{display:flex;flex-direction:column;gap:12px;margin-top:24px}.bar{display:grid;grid-template-columns:60px minmax(0,1fr) 90px;gap:12px;align-items:center;font-size:14px}
+.bar .t{height:22px;background:#eee}.bar .f{height:100%;background:#222;transition:width .6s}.bar .f.neg{background:#999}.bar .v{text-align:right;font-weight:600;white-space:nowrap}
+.gate{all:unset;box-sizing:border-box;cursor:pointer;padding:22px;border:1px solid #4a5058;display:flex;flex-direction:column;gap:4px}
+.gate b{font-size:26px;font-weight:500}.gate small{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#aab}.gate[aria-selected=true]{background:#fff;color:#222}.gate[aria-selected=true] small{color:var(--red)}
+.pdf{display:flex;justify-content:space-between;gap:16px;align-items:center;border:1px solid #ddd;padding:18px 22px}
+/* form */
+form.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:22px 30px}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#444}
+input,select,textarea{font:15px Montserrat,sans-serif;padding:10px 0;min-height:44px;border:0;border-bottom:1px solid #999;background:transparent;color:#222;border-radius:0}
+textarea{border:1px solid #bbb;padding:10px}.full{grid-column:1/-1}.err{color:#c0283f;font-size:12.5px;min-height:1em}
+.ok{display:none}.ok.on{display:block}
+/* footer */
+footer{background:#f1f1f1;padding:54px 0 26px;font-size:12.5px}
+.fcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:28px}
+.fcols h4{margin:0 0 10px;font-size:11.5px;letter-spacing:.12em;font-weight:700}.fcols h4::after{content:"";display:block;width:100%;height:1px;background:#bbb;margin-top:8px}
+.fcols a{display:block;color:#333;text-decoration:underline;padding:3px 0}
+.fab{position:fixed;right:18px;bottom:18px;z-index:70;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 20px;border-radius:30px;background:#16233a;color:#fff;text-decoration:none;font-size:13px;font-weight:500;box-shadow:0 8px 20px -8px rgba(0,0,0,.5)}.fab:hover{background:var(--red)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s}.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+
+/* investor pages */
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);font-weight:600}
+.ivhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:34px}
+.cur{display:flex;flex-direction:column;gap:6px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));column-gap:22px;border-top:1px solid var(--line)}
+.kpi{padding:22px 18px 18px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.kpi b{font-weight:500;font-size:clamp(22px,2.1vw,29px);line-height:1.15;white-space:nowrap}.kpi span{font-size:12px;letter-spacing:.06em;color:#777;text-transform:uppercase}
+.kpis.k3{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:760px){.kpis.k3{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.kpis.k3{grid-template-columns:1fr}}
+.kpis.dk,.kpis.dk .kpi{border-color:#4a5058}.kpis.dk .kpi span{color:#aab}
+.thesis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:30px 40px}
+.thesis>div{display:flex;flex-direction:column;gap:8px}.thesis i{font-style:normal;width:34px;height:34px;border:1px solid #222;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
+.thesis h3,.tile h3{margin:0;font-size:16px;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-weight:600;font-size:12.5px;letter-spacing:.04em;background:#f7f7f7}
+.darkband th{background:#2f353c}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}tr.hl td{font-weight:600;background:#fafafa}
+.scroll{overflow-x:auto}
+.ivnav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-top:44px;border-top:1px solid #222}
+.ivnav a{display:flex;gap:14px;align-items:center;padding:18px 6px;border-bottom:1px solid var(--line);text-decoration:none;font-weight:500;color:#222;min-height:44px}.ivnav a:hover{color:var(--red)}.ivnav span{font-size:12px;color:#999}
+.mrow,.uer{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) 110px;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.mrow>div:first-child{display:flex;flex-direction:column}.mv{text-align:right;white-space:nowrap;font-weight:600}
+.mt{height:16px;background:#eee}.mf{height:100%;width:var(--w);background:#222;transition:width 1s}.mf.neg{background:#c9c9c9}
+.uer{grid-template-columns:minmax(0,1.2fr) minmax(0,2fr) 200px}.uer b{text-align:right;white-space:nowrap}.uer small{font-weight:400;color:#777}
+.uer.sub b,.uer.tot b{color:var(--red)}.uer.tot{border-bottom:2px solid #222}.uer.sub .mf,.uer.tot .mf{background:var(--red)}
+@media(max-width:640px){.mrow,.uer{grid-template-columns:1fr;gap:6px}.mv,.uer b{text-align:left}}
+.tile{background:#fff;border:1px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:8px}.grey .tile{border-color:#fff}
+.note{margin-top:18px;border:1px solid #222;padding:18px;font-size:14px;color:#333}
+.pe{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px;align-items:end;background:#fff;padding:26px}
+.peout{display:flex;flex-direction:column;gap:2px}.peout b{font-size:clamp(28px,3vw,38px);font-weight:500;color:var(--red);white-space:nowrap}
+.swot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}@media(max-width:700px){.swot{grid-template-columns:1fr}}
+.sw{padding:26px;color:#fff}.sw h3{margin:0 0 10px;font-weight:400;text-transform:uppercase;letter-spacing:.14em;font-size:16px}.sw ul{margin:0;padding-left:18px;font-size:13.5px}
+.sw.s{background:#1f4e3d}.sw.w{background:#7a1c2c}.sw.o{background:#1e4a78}.sw.t{background:#3b3f45}
+.val{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px}.vt{border:1px solid #4a5058;padding:22px;display:flex;flex-direction:column;gap:6px}.vt b{font-size:clamp(20px,2vw,26px);font-weight:500;white-space:nowrap}
+.hb{padding:10px 0;display:flex;flex-direction:column;gap:6px}.hl1{display:flex;justify-content:space-between;gap:12px;font-size:14px}.hl1 b{white-space:nowrap}.hb .mt{height:8px}
+.lvl{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:20px;white-space:nowrap}.lvl.high{background:#f6dde1;color:#8a1426}.lvl.medium{background:#fdf0d5;color:#7a5600}.lvl.low{background:#e2f1e7;color:#1f5d36}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0 3px 8em;position:relative}.stack td::before{content:attr(data-l);position:absolute;left:0;width:7.5em;color:#888;font-size:12px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll(".stack td:not([data-l])")){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const t=c.closest("table");c.dataset.l=t.tHead?t.tHead.rows[0].cells[i]?.textContent||"":""}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="wrap hd">
+<a class="brand" href="#home"><img src="img/logo.png" alt=""><span><b>StemDomain</b><small>Research Pvt. Ltd.</small></span></a>
+<nav class="main" id="nav" aria-label="Main">
+<div class="mi" data-g="about"><button aria-expanded="false">About Us ▾</button><div class="dd"><a href="#about">Our Story</a><a href="#team">Leadership Team</a><a href="#facility">Our Facility</a><a href="#quality">Quality &amp; Compliance</a><a href="#faq">FAQs</a></div></div>
+<div class="mi" data-g="portfolio"><button aria-expanded="false">Cell Portfolio ▾</button><div class="dd"><a href="#portfolio">All 35 Cell Types</a><a href="#portfolio-m">Mesenchymal Stem Cells</a><a href="#portfolio-b">CD34+ Blood Stem Cells</a><a href="#portfolio-i">iPSC Lines</a><a href="#portfolio-d">iPSC-Derived Cells</a><a href="#portfolio-s">Specialised Cells</a><a href="#portfolio-x">Immune Cells</a></div></div>
+<div class="mi" data-g="process"><a href="#process">How We Work</a></div>
+<div class="mi" data-g="markets"><a href="#markets">Global Markets</a></div>
+<div class="mi" data-g="investors"><button aria-expanded="false">Investors ▾</button><div class="dd"><a href="#investors">Investor Overview</a><a href="#market">Market Opportunity</a><a href="#business">Business Model &amp; Pricing</a><a href="#competition">Competition &amp; SWOT</a><a href="#financials">Financial Projections</a><a href="#funds">Use of Funds &amp; Gates</a><a href="#risks">Risks &amp; Mitigation</a><a href="#esg">ESG &amp; Impact</a><a href="#dataroom">Request the DPR</a></div></div>
+<div class="mi" data-g="contact"><button aria-expanded="false">Contact Us ▾</button><div class="dd"><a href="#contact">Get in Touch</a><a href="#partner">Partner With Us</a><a href="#careers">Careers</a></div></div>
+</nav>
+<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</div></header>
+
+<main>
+<!-- HOME -->
+<section class="page" data-page="home">
+<div class="slider" id="slider" aria-roledescription="carousel" aria-label="Highlights">
+<div class="slide on"><img src="img/ban1.jpg" alt=""><div class="sc"><h1>India’s global stem cell manufacturing centre</h1><a class="more" href="#about">Learn more</a></div></div>
+<div class="slide" aria-hidden="true"><img src="img/ban2.jpg" alt="" loading="lazy"><div class="sc"><h1>Quality you can check on every vial</h1><a class="more" href="#quality" tabindex="-1">Learn more</a></div></div>
+<div class="slide" aria-hidden="true"><img src="img/ban3.jpg" alt="" loading="lazy"><div class="sc"><h1>Ethically sourced, consented donor tissue</h1><a class="more" href="#process" tabindex="-1">Learn more</a></div></div>
+<div class="slide" aria-hidden="true"><img src="img/ban4.jpg" alt="" loading="lazy"><div class="sc"><h1>CD34+ blood stem cells for blood cancer research</h1><a class="more" href="#portfolio-b" tabindex="-1">Learn more</a></div></div>
+<button class="arw prev" id="sprev" aria-label="Previous slide"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+<button class="arw next" id="snext" aria-label="Next slide"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+<div class="dots" id="sdots"></div>
+</div>
+
+<div class="band"><div class="wrap" style="max-width:900px">
+<div class="ruled reveal" style="display:flex;flex-direction:column;gap:22px">
+<h2 class="cap">India’s global stem cell manufacturing and biotechnology centre</h2>
+<p class="mut">Stem Domain Research Private Limited is building a world-class, US FDA cGMP-aligned stem cell and advanced cell manufacturing centre in Biotech Park, Hinjewadi, Pune. We plan to manufacture 35 categories of research-grade human cells, including mesenchymal stem cells, CD34+ blood stem cells, iPSCs, iPSC-derived cells and immune cells, with a planned capacity of 1,00,000 vials a year.</p>
+<p class="mut">Every vial will carry a verified viable-cell count on its Certificate of Analysis, full donor-to-vial traceability and product-specific quality release.</p>
+<p class="mut">To discuss your research needs, fill in our <a href="#contact">contact form</a>.</p>
+</div>
+</div></div>
+
+<div class="wrap"><h2 class="cap ruled reveal" style="margin-bottom:34px">Our services</h2></div>
+<div class="alt reveal"><div class="tx"><h3 class="cap">Research-grade stem cells</h3><p class="mut small">Umbilical-cord, bone-marrow, adipose, placental and dental-pulp MSCs, CD34+ blood stem cells and iPSC lines, released with full documentation.</p><a class="btn" href="#portfolio">Read More <span class="ar">→</span></a></div><img src="img/op_lab_in.jpg" alt="Scientists at work in the cell culture laboratory"></div>
+<div class="alt rev reveal"><div class="tx"><h3 class="cap">Advanced and immune cells</h3><p class="mut small">iPSC-derived cardiomyocytes, neurons, hepatocytes and more, plus ten immune cell products for immunology and immuno-oncology research.</p><a class="btn" href="#portfolio-d">Read More <span class="ar">→</span></a></div><img src="img/cells.jpg" alt="Fluorescence images of differentiated cells"></div>
+<div class="alt reveal"><div class="tx"><h3 class="cap">Why choose StemDomain</h3><p class="mut small">Indian manufacturing cost, a cGMP-aligned process, ethical donor sourcing and validated cold-chain delivery to six markets.</p><a class="btn" href="#quality">Read More <span class="ar">→</span></a></div><img src="img/qc.jpg" alt="Quality control analysis"></div>
+
+<div class="band"><div class="over reveal"><img src="img/facility.jpg" alt="Concept view of the proposed StemDomain facility">
+<div class="obox"><span class="small" style="letter-spacing:.14em;text-transform:uppercase;color:#bbb">Our facility</span><h2 class="cap">A proposed cGMP-aligned centre in Hinjewadi</h2><p class="mut small">Our planned centre in Biotech Park, Hinjewadi, Pune, is designed for clean, traceable manufacturing of up to 1,00,000 vials a year.</p>
+<ul><li>ISO-classified cleanrooms with HEPA-filtered air</li><li>Bioreactor suite, QC laboratory and LN2 cryostorage</li><li>Power backup, LIMS and electronic records</li></ul><a class="btn light" href="#facility">Know More <span class="ar">→</span></a></div></div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap g2" style="align-items:center">
+<img class="reveal" src="img/op_cryolab.jpg" alt="Cryostorage" style="width:100%;height:420px;object-fit:cover">
+<div style="display:flex;flex-direction:column;gap:30px"><h2 class="cap ruled">StemDomain in numbers</h2>
+<div class="nums" id="nums">
+<div class="num"><b data-count="35">35</b><i style="--t:35%"></i><span>Cell categories</span></div>
+<div class="num"><b data-count="100000" data-in="1">1,00,000</b><i style="--t:100%"></i><span>Vials a year (planned)</span></div>
+<div class="num"><b data-count="6">6</b><i style="--t:20%"></i><span>Target markets</span></div>
+<div class="num"><b data-count="104">104</b><i style="--t:60%"></i><span>Skilled roles</span></div>
+</div></div></div></div>
+
+<div class="band darkband"><div class="wrap g2" style="align-items:center">
+<div class="ruled" style="display:flex;flex-direction:column;gap:18px"><span class="small" style="letter-spacing:.14em;text-transform:uppercase;color:#aab">Our promise</span><h2 class="cap">Every vial verified, every donor respected, every customer supported</h2><p class="mut small">All StemDomain products are for Research Use Only. They are made to help laboratories working on new medicines for blood cancers, diabetes, heart, eye, neurological and orthopaedic diseases move faster.</p><a class="btn light" href="#quality">Our quality standard <span class="ar">→</span></a></div>
+<img src="img/clean.jpg" alt="Cleanroom" style="width:100%;height:380px;object-fit:cover">
+</div></div>
+
+<div class="band"><div class="wrap">
+<div class="center" style="margin-bottom:34px"><h2 class="cap">What our customers can expect</h2></div>
+<div class="cards">
+<div><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg><b>Verified viable count</b><p class="mut small">Stated on every Certificate of Analysis.</p></div>
+<div><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><b>Donor-to-vial traceability</b><p class="mut small">Chain of identity for every batch.</p></div>
+<div><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg><b>Ethical sourcing</b><p class="mut small">Informed consent and ethics approval.</p></div>
+<div><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><b>Validated cold chain</b><p class="mut small">Dry shippers with data loggers.</p></div>
+</div>
+</div></div>
+
+<div class="band darkband"><div class="wrap">
+<div class="ivhead"><div class="ruled" style="max-width:640px;display:flex;flex-direction:column;gap:14px"><span class="small" style="letter-spacing:.14em;text-transform:uppercase;color:#aab">For investors</span><h2 class="cap">A capital-efficient platform in a US$6.1 billion market</h2><p class="mut small">₹85 crore (about US$8.9 million) released in four milestone gates. Base-case Year-5 revenue of ₹909 crore (US$94.7 million) and PAT of ₹267 crore (US$27.9 million).</p></div>
+<a class="btn light" href="#investors">Investor overview <span class="ar">→</span></a></div>
+<div class="kpis dk"><div class="kpi"><b>US$6.1B</b><span>Addressable markets, 2024</span></div><div class="kpi"><b>9–13%</b><span>Annual market growth</span></div><div class="kpi"><b>48.5%</b><span>Year-5 EBITDA margin</span></div><div class="kpi"><b>4 gates</b><span>Milestone-based capital release</span></div></div>
+</div></div>
+<div class="band grey" style="padding:44px 0"><div class="wrap">
+<p class="center small mut" style="margin-bottom:22px;letter-spacing:.12em;text-transform:uppercase">Standards we are building to</p>
+<div class="strip">
+<div class="badge"><b>cGMP</b><span>US FDA cGMP-aligned design</span></div>
+<div class="badge"><b>GLP</b><span>Good Laboratory Practice</span></div>
+<div class="badge"><b>ISO</b><span>ISO 14644 cleanrooms</span></div>
+<div class="badge"><b>9001</b><span>ISO 9001 quality system</span></div>
+<div class="badge"><b>CDSCO</b><span>Licence where applicable</span></div>
+<div class="badge"><b>ICMR</b><span>Ethics guidelines</span></div>
+</div>
+<p class="center small mut" style="margin-top:18px">Certifications and licences are planned as part of the project and are not yet granted.</p>
+</div></div>
+</section>
+
+<!-- ABOUT -->
+<section class="page" data-page="about">
+<div class="ph vph"><video muted loop playsinline preload="metadata" poster="vid/about.jpg" aria-hidden="true"><source src="vid/about.mp4" type="video/mp4"></video><h1>Our Story</h1></div>
+<div class="band"><div class="wrap" style="max-width:900px;display:flex;flex-direction:column;gap:40px">
+<div class="ruled" style="display:flex;flex-direction:column;gap:18px"><h2 class="cap">Building India’s gateway to the world of cell science</h2>
+<p class="mut">StemDomain was founded with one purpose: Let’s Heal the World. Laboratories across the world need consistent, well-documented human cells to develop new medicines. We are building a centre in Pune to supply them from India, at international quality and a fair price.</p>
+<p class="mut">Our customers will be pharmaceutical companies, contract research organisations, universities and biotech firms in the USA, Japan, the UK, Germany, Switzerland and India.</p></div>
+<div class="g2"><div style="border-top:1px solid #333;padding-top:16px"><h3 class="cap" style="font-size:16px;margin-bottom:8px">Vision</h3><p class="mut">To make India a trusted global source of high-quality human cells for the medicines of tomorrow.</p></div>
+<div style="border-top:1px solid #333;padding-top:16px"><h3 class="cap" style="font-size:16px;margin-bottom:8px">Mission</h3><p class="mut">To manufacture validated, traceable human cells and deliver them reliably to researchers worldwide.</p></div></div>
+</div></div>
+<div class="band grey"><div class="wrap">
+<h2 class="cap ruled" style="margin-bottom:30px">Our journey</h2>
+<div class="g3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))">
+<div style="border-top:2px solid #222;padding-top:14px"><span class="small" style="color:var(--red);font-weight:600">Months 1–12</span><h3 style="font-size:16px;margin:6px 0">Hinjewadi set-up</h3><p class="mut small">Fit-out, equipment qualification and pilot batches at the Hinjewadi site.</p></div>
+<div style="border-top:2px solid #222;padding-top:14px"><span class="small" style="color:var(--red);font-weight:600">Months 10–15</span><h3 style="font-size:16px;margin:6px 0">Customer evaluation</h3><p class="mut small">Evaluation batches to first-wave customers.</p></div>
+<div style="border-top:2px solid #222;padding-top:14px"><span class="small" style="color:var(--red);font-weight:600">Months 13–24</span><h3 style="font-size:16px;margin:6px 0">First year of sales</h3><p class="mut small">Seven launch products in first-wave countries.</p></div>
+<div style="border-top:2px solid #222;padding-top:14px"><span class="small" style="color:var(--red);font-weight:600">Year 2 onwards</span><h3 style="font-size:16px;margin:6px 0">Phase-2 expansion</h3><p class="mut small">₹25 crore expansion and 11 more products.</p></div>
+</div></div></div>
+</section>
+
+<!-- TEAM -->
+<section class="page" data-page="team">
+<div class="band" style="padding-bottom:40px"><div class="wrap center" style="max-width:760px"><h1 class="cap" style="font-size:clamp(26px,3.4vw,38px);letter-spacing:.14em">Our Team</h1><p class="mut">Our team brings together stem cell scientists and laboratory specialists with experience at leading Indian and European institutes.</p></div></div>
+<div class="wrap"><div class="center" style="margin-bottom:30px"><h2 class="cap" style="text-transform:none;letter-spacing:0;font-size:26px">Leadership</h2></div>
+<div class="g3" style="margin-bottom:80px">
+<div class="member"><img src="img/ceo.jpg" alt="Founder and Chief Executive Officer"><h3>Founder &amp; CEO</h3><em>Chief Executive Officer</em><p class="mut small">“Our vision is to make India a trusted global source of high-quality human cells, so that every laboratory working on tomorrow’s medicines can rely on StemDomain.”</p></div>
+<div class="member"><img src="img/team_bajaj.jpg" alt="Dr. Manmohan Bajaj"><h3>Dr. Manmohan Bajaj</h3><em>PhD (Biotechnology), M.Sc.</em><p class="mut small">PhD research at NCCS Pune; postdoctoral fellow, Stem Cell Institute, KU Leuven, Belgium. Haematopoietic stem cells and the bone-marrow niche; 14 international publications.</p></div>
+<div class="member"><img src="img/team_diwan.jpg" alt="Rakhee Diwan"><h3>Rakhee Diwan</h3><em>M.Sc. Biotechnology</em><p class="mut small">Senior Technical Specialist, NCORD Biotech; Laboratory In-Charge, Chaitanya Stem Cell Centre. Umbilical-cord MSC and bone-marrow cell processing, laboratory management and SOPs.</p></div>
+</div></div>
+</section>
+
+<!-- FACILITY -->
+<section class="page" data-page="facility">
+<div class="ph"><img src="img/gal5.jpg" alt=""><h1>Our Facility</h1></div>
+<div class="band"><div class="wrap g2" style="align-items:center">
+<div class="ruled" style="display:flex;flex-direction:column;gap:16px"><span class="small" style="color:var(--red);font-weight:600;letter-spacing:.12em">PROPOSED FACILITY</span><h2 class="cap">A cGMP-aligned manufacturing centre in Hinjewadi</h2><p class="mut">StemDomain will build its manufacturing centre in Biotech Park, Hinjewadi, Pune, with capacity for 1,00,000 vials a year. Set-up and qualification take 12 months, with commercial sales from month 13.</p>
+<ul class="mut small" style="margin:0;padding-left:18px"><li>ISO-classified cleanrooms with pressure cascades</li><li>Closed bioreactor systems for scale-up</li><li>Dedicated quality control laboratory</li><li>Liquid-nitrogen vapour cryostorage with level alarms</li><li>Diesel generator and UPS backup; LIMS and electronic records</li></ul></div>
+<img src="img/facility.jpg" alt="Concept view of the proposed Hinjewadi facility" style="width:100%;height:400px;object-fit:cover"></div></div>
+<div class="band grey"><div class="wrap">
+<div class="ruled" style="max-width:820px;margin-bottom:30px;display:flex;flex-direction:column;gap:14px"><h2 class="cap">Our team at work</h2><p class="mut">Our scientists and technical team bring hands-on experience of cleanroom cell processing: sterile gowning and entry, autoclave sterilisation, material transfer and ultra-low temperature storage.</p></div>
+<div class="gal" id="gal"></div>
+</div></div>
+</section>
+
+<!-- QUALITY -->
+<section class="page" data-page="quality">
+<div class="ph vph"><video muted loop playsinline preload="metadata" poster="vid/quality.jpg" aria-hidden="true"><source src="vid/quality.mp4" type="video/mp4"></video><h1>Quality &amp; Compliance</h1></div>
+<div class="band"><div class="wrap g2" style="align-items:start">
+<div><h2 class="cap ruled" style="margin-bottom:20px">The StemDomain standard</h2><div id="std"></div></div>
+<div><h2 class="cap ruled" style="margin-bottom:20px">Licence roadmap</h2><div id="lic"></div></div>
+</div></div>
+<div class="band darkband"><div class="wrap ruled" style="max-width:900px;display:flex;flex-direction:column;gap:14px"><h2 class="cap">Research use only</h2><p class="mut">StemDomain products are not authorised for use in humans and are never promoted as treatments. Any clinical use needs its own regulatory pathway, evidence and approval in each country. Our waste is collected and treated by licensed biomedical waste partners.</p></div></div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="page" data-page="portfolio">
+<div class="ph vph"><video muted loop playsinline preload="metadata" poster="vid/portfolio.jpg" aria-hidden="true"><source src="vid/portfolio.mp4" type="video/mp4"></video><h1>Cell Portfolio</h1></div>
+<div class="band"><div class="wrap">
+<div class="ruled" style="max-width:820px;margin-bottom:40px;display:flex;flex-direction:column;gap:14px"><h2 class="cap">35 cell categories, launched in phases</h2><p class="mut">A core portfolio of 25 stem cell and iPSC-derived categories, plus 10 immune cell types as a planned expansion. Click a cell to see its details.</p></div>
+<div class="tools"><input class="search" id="q" type="search" placeholder="Search cells, e.g. MSC, iPSC, T cells" aria-label="Search cells"></div>
+<div class="chips" id="fams" role="group" aria-label="Cell family"></div>
+<p class="small mut" id="count" style="margin-bottom:14px" aria-live="polite"></p>
+<div class="cells" id="cells"></div>
+</div></div>
+<div class="band grey"><div class="wrap g3">
+<div><h3 class="cap" style="font-size:15px">Phase 1 · Year 1</h3><p class="mut small">7 launch products: UC-MSC, BM-MSC, fibroblast iPSC, cord-blood CD34+, adipose MSC, PBMC iPSC and placental MSC.</p></div>
+<div><h3 class="cap" style="font-size:15px">Phase 2 · Years 2–3</h3><p class="mut small">11 products, added after repeat orders and positive contribution from Phase 1.</p></div>
+<div><h3 class="cap" style="font-size:15px">Phase 3 + Immune</h3><p class="mut small">Advanced iPSC-derived cells when economics are proven; immune cells after export clearance.</p></div>
+</div></div>
+</section>
+
+<!-- PROCESS -->
+<section class="page" data-page="process">
+<div class="ph vph"><video muted loop playsinline preload="metadata" poster="vid/process.jpg" aria-hidden="true"><source src="vid/process.mp4" type="video/mp4"></video><h1>How We Work</h1></div>
+<div class="band"><div class="wrap">
+<div class="center" style="margin-bottom:40px"><h2 class="cap">From donor to dispatch in six steps</h2></div>
+<div id="steps" style="display:flex;flex-direction:column;gap:0"></div>
+</div></div>
+</section>
+
+<!-- MARKETS -->
+<section class="page" data-page="markets">
+<div class="ph vph"><video muted loop playsinline preload="metadata" poster="vid/markets.jpg" aria-hidden="true"><source src="vid/markets.mp4" type="video/mp4"></video><h1>Global Markets</h1></div>
+<div class="band"><div class="wrap">
+<div class="ruled" style="max-width:820px;margin-bottom:40px;display:flex;flex-direction:column;gap:14px"><h2 class="cap">Made in Pune, shipped to the world’s leading labs</h2><p class="mut">Direct sales to research buyers and specialist distributors, with qualified cold-chain lanes and a country-by-country regulatory check.</p></div>
+<div class="g3" id="mk"></div>
+</div></div>
+<div class="alt"><div class="tx"><h3 class="cap">Cold chain you can rely on</h3><p class="mut small">Dry shippers that hold cells for more than 10 days, temperature data loggers and transit insurance on every consignment.</p><a class="btn" href="#partner">Become a distributor <span class="ar">→</span></a></div><img src="img/export.jpg" alt="Cryogenic shipper being checked"></div>
+</section>
+
+<!-- INVESTORS: OVERVIEW -->
+<section class="page" data-page="investors">
+<div class="ph"><img src="img/op_bioreactor.jpg" alt=""><h1>Investor Overview</h1></div>
+<div class="band"><div class="wrap">
+<div class="ivhead"><div class="ruled" style="max-width:720px;display:flex;flex-direction:column;gap:14px"><span class="eyebrow">Investment opportunity · November 2026</span><h2 class="cap">A capital-efficient platform to supply the world’s research labs with human cells made in India</h2><p class="mut">StemDomain is raising <b class="money" data-cr="85">₹85 crore</b>, released in four milestone gates, to build a cGMP-aligned manufacturing centre in Pune with capacity for 1,00,000 vials a year across 35 cell categories.</p></div>
+<div class="cur" role="group" aria-label="Currency"><span class="small mut">Show figures in</span><div class="seg"><button data-cur="inr" aria-pressed="true">₹ INR</button><button data-cur="usd" aria-pressed="false">US$ USD</button></div></div></div>
+<div class="kpis k3">
+<div class="kpi"><b class="money" data-cr="85"></b><span>Total funding need</span></div>
+<div class="kpi"><b class="money" data-cr="909.42"></b><span>Year-5 revenue (base case)</span></div>
+<div class="kpi"><b class="money" data-cr="267.37"></b><span>Year-5 profit after tax</span></div>
+<div class="kpi"><b>48.5%</b><span>Year-5 EBITDA margin</span></div>
+<div class="kpi"><b>~16 months</b><span>Payback after first sales (base case)</span></div>
+<div class="kpi"><b>US$6.1B</b><span>Addressable research-cell markets, 2024</span></div>
+</div>
+</div></div>
+<div class="band grey"><div class="wrap">
+<h2 class="cap ruled" style="margin-bottom:30px">Six reasons to invest</h2>
+<div class="thesis">
+<div><i>1</i><h3>Large, growing market</h3><p class="mut small">MSC, iPSC and primary-cell markets were worth about US$6.1 billion in 2024, growing 9–13% a year, led by North America.</p></div>
+<div><i>2</i><h3>Structural cost advantage</h3><p class="mut small">Production cost of about ₹40,000 (US$417) per vial against international list prices of ₹1.2–5 lakh (US$1,250–5,200).</p></div>
+<div><i>3</i><h3>Regulatory tailwind</h3><p class="mut small">The US FDA plan (April 2025) to phase out animal testing is lifting demand for human iPSC-derived cells.</p></div>
+<div><i>4</i><h3>One-stop portfolio</h3><p class="mut small">35 cell categories from one traceable platform, where most suppliers specialise in a few.</p></div>
+<div><i>5</i><h3>Capital released against milestones</h3><p class="mut small">Four gates tie each tranche to evidence: due diligence, LOIs, qualified facility and repeat orders.</p></div>
+<div><i>6</i><h3>Resilient downside</h3><p class="mut small">Even with 60% sell-through, 10% lower prices and 10% higher costs, Year-5 PAT is <span class="money" data-cr="123.47"></span>.</p></div>
+</div>
+</div></div>
+<div class="band"><div class="wrap">
+<h2 class="cap ruled" style="margin-bottom:26px">Deal snapshot</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Item</th><th>Detail</th></tr></thead>
+<tbody>
+<tr><td>Company</td><td>Stem Domain Research Private Limited, Pune, India</td></tr>
+<tr><td>Business</td><td>Manufacture and export of research-use-only (RUO) human cells</td></tr>
+<tr><td>Funding sought</td><td><span class="money" data-cr="85"></span> total: CAPEX <span class="money" data-cr="50"></span>, pre-operative costs <span class="money" data-cr="20"></span>, working capital <span class="money" data-cr="10"></span>, contingency <span class="money" data-cr="5"></span></td></tr>
+<tr><td>Release</td><td>Four milestone gates (<a href="#funds">see Use of Funds</a>)</td></tr>
+<tr><td>Indicative valuation today</td><td><span class="money" data-cr="696"></span> to <span class="money" data-cr="1099"></span>, pre-revenue (Year-5 value discounted at 35%)</td></tr>
+<tr><td>Timeline</td><td>12-month set-up and qualification; first sales from month 13</td></tr>
+<tr><td>Target markets</td><td>USA, Japan, United Kingdom, Germany, Switzerland, India</td></tr>
+<tr><td>Exchange rate used</td><td>₹96 = US$1</td></tr>
+</tbody></table></div>
+<div class="ivnav">
+<a href="#market"><span>01</span>Market Opportunity</a><a href="#business"><span>02</span>Business Model &amp; Pricing</a><a href="#competition"><span>03</span>Competition &amp; SWOT</a><a href="#financials"><span>04</span>Financial Projections</a><a href="#funds"><span>05</span>Use of Funds &amp; Gates</a><a href="#risks"><span>06</span>Risks &amp; Mitigation</a><a href="#esg"><span>07</span>ESG &amp; Impact</a><a href="#dataroom"><span>08</span>Request the DPR</a>
+</div>
+</div></div>
+</section>
+
+<!-- MARKET -->
+<section class="page" data-page="market">
+<div class="ph"><img src="img/ban1.jpg" alt=""><h1>Market Opportunity</h1></div>
+<div class="band"><div class="wrap">
+<div class="ruled" style="max-width:820px;margin-bottom:36px;display:flex;flex-direction:column;gap:14px"><span class="eyebrow">01 · Market</span><h2 class="cap">Four established markets worth US$6.1 billion, growing 9–13% a year</h2><p class="mut">StemDomain’s 25 core products sit in four product families. North America is the largest buyer; Japan and the UK are growing fastest.</p></div>
+<div class="mbars" id="mbars"></div>
+<p class="small mut" style="margin-top:14px">Sources: Polaris Market Research (Aug 2025); ResearchAndMarkets (Jan 2025); Market Research Future; Fortune Business Insights. Estimates vary between research firms and will be re-verified before financial close.</p>
+</div></div>
+<div class="band grey"><div class="wrap">
+<h2 class="cap ruled" style="margin-bottom:26px">Demand in the five priority export markets</h2>
+<div class="g3" id="ctry"></div>
+</div></div>
+<div class="band"><div class="wrap g2" style="align-items:start">
+<div><h2 class="cap ruled" style="margin-bottom:20px">Demand segments</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Segment</th><th>Key buyers</th></tr></thead><tbody>
+<tr><td>Drug discovery and toxicity testing</td><td>Pharma companies, CROs</td></tr>
+<tr><td>Regenerative medicine research</td><td>Universities, biotech firms</td></tr>
+<tr><td>Haematology and oncology</td><td>Research hospitals, cell banks</td></tr>
+<tr><td>Disease modelling</td><td>Academic and pharma labs</td></tr>
+<tr><td>Cell and gene therapy manufacturing</td><td>Biotech developers</td></tr>
+</tbody></table></div></div>
+<div><h2 class="cap ruled" style="margin-bottom:20px">Share StemDomain needs</h2>
+<p class="mut">At plan capacity, 1,00,000 vials are worth about US$223 million at end-customer prices, roughly 5–10% of the global research-cell market for these families. The base case is therefore set at 85% of plan, with downside and severe cases at 60% and 40%.</p>
+<div class="note"><b>Commercial validation plan.</b> StemDomain is pre-launch. Before Gate 2 the targets are 30–50 customer interviews, 10–15 documented expressions of interest, 3–5 letters of intent and at least 2 paid evaluation orders.</div></div>
+</div></div>
+</section>
+
+<!-- BUSINESS MODEL -->
+<section class="page" data-page="business">
+<div class="ph"><img src="img/ban2.jpg" alt=""><h1>Business Model &amp; Pricing</h1></div>
+<div class="band"><div class="wrap">
+<div class="ruled" style="max-width:820px;margin-bottom:36px;display:flex;flex-direction:column;gap:14px"><span class="eyebrow">02 · Business model</span><h2 class="cap">Indian manufacturing cost, international prices</h2><p class="mut">StemDomain sells research-grade cells through specialist distributors and directly to institutions, priced 10–15% below equivalent international catalogue products and never below fully loaded cost.</p></div>
+<h3 class="cap" style="font-size:16px;margin-bottom:16px">Unit economics per 5 million-cell vial</h3>
+<div class="ue" id="ue"></div>
+<p class="small mut" style="margin-top:12px">Average across the portfolio. Distributors keep 50% of the end-customer price. Freight, packaging and insurance add 5% of revenue.</p>
+</div></div>
+<div class="band grey"><div class="wrap">
+<h2 class="cap ruled" style="margin-bottom:10px">Price explorer</h2><p class="mut small" style="margin-bottom:22px">Choose a product and a market to see the planned end-customer list price for a 5 million-cell vial.</p>
+<div class="pe"><label>Product<select id="peP"></select></label><label>Market<select id="peM"></select></label>
+<div class="peout"><span class="small mut">End-customer list price</span><b id="peV"></b><span class="small mut" id="peN"></span></div></div>
+</div></div>
+<div class="band"><div class="wrap g2" style="align-items:start">
+<div><h2 class="cap ruled" style="margin-bottom:20px">Three pack tiers</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Tier</th><th>Viable cells</th><th>Purpose</th></tr></thead><tbody>
+<tr><td>Trial Pack</td><td>0.25M–1M</td><td>New customers, evaluation, small labs</td></tr>
+<tr><td>Research Pack</td><td>0.5M–2M</td><td>Flagship SKU, best value per million cells</td></tr>
+<tr><td>Institutional Pack</td><td>2M–5M or custom</td><td>Pharma, CROs, cell banks, volume contracts</td></tr>
+</tbody></table></div></div>
+<div><h2 class="cap ruled" style="margin-bottom:20px">Positioning against published prices</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Comparable product</th><th class="num">Published (US$)</th><th class="num">StemDomain target (US$)</th></tr></thead><tbody>
+<tr><td>Bone-marrow MSC, 1M (PromoCell)</td><td class="num">383</td><td class="num">325–345</td></tr>
+<tr><td>iPSC cardiomyocytes, 1M (BPS)</td><td class="num">405</td><td class="num">345–365</td></tr>
+<tr><td>iPSC cardiomyocytes, 5M (BPS)</td><td class="num">1,150</td><td class="num">980–1,035</td></tr>
+<tr><td>iPSC cortical neurons, 1M (Neuromics)</td><td class="num">643</td><td class="num">545–580</td></tr>
+<tr><td>iPSC cortical neurons, 1M (BrainXell)</td><td class="num">650</td><td class="num">550–585</td></tr>
+</tbody></table></div></div>
+</div></div>
+<div class="band grey"><div class="wrap">
+<h2 class="cap ruled" style="margin-bottom:24px">Revenue streams</h2>
+<div class="g3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))">
+<div class="tile"><h3>Catalogue cells</h3><p class="mut small">35 RUO cell categories in three pack tiers. The core of the base case.</p></div>
+<div class="tile"><h3>Custom cells and lines</h3><p class="mut small">Custom donor profiles and disease-specific iPSC lines, subject to feasibility.</p></div>
+<div class="tile"><h3>Volume contracts</h3><p class="mut small">Institutional supply agreements with pharma, CROs and cell banks.</p></div>
+<div class="tile"><h3>Future services</h3><p class="mut small">Differentiation services, CRO work and cell banking; not in the base case.</p></div>
+</div></div></div>
+</section>
+
+<!-- COMPETITION -->
+<section class="page" data-page="competition">
+<div class="ph"><img src="img/cells.jpg" alt=""><h1>Competition &amp; SWOT</h1></div>
+<div class="band"><div class="wrap">
+<div class="ruled" style="max-width:820px;margin-bottom:30px;display:flex;flex-direction:column;gap:14px"><span class="eyebrow">03 · Competition</span><h2 class="cap">Competing on breadth, consistency and landed price</h2><p class="mut">Established suppliers are strong but specialised. Buyers often source different cell types from different vendors at high prices and long lead times.</p></div>
+<div class="seg" id="compTabs" role="group" aria-label="Competitor region" style="margin-bottom:18px"><button data-r="intl" aria-pressed="true">International</button><button data-r="ind" aria-pressed="false">India</button></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Competitor</th><th>Base</th><th>Capabilities</th><th>Strength</th><th>StemDomain opportunity</th></tr></thead><tbody id="comp"></tbody></table></div>
+</div></div>
+<div class="band grey"><div class="wrap">
+<h2 class="cap ruled" style="margin-bottom:24px">Where StemDomain can win</h2>
+<div class="g3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))">
+<div class="tile"><h3>Fragmented supply</h3><p class="mut small">35 cell types from one platform.</p></div>
+<div class="tile"><h3>High prices</h3><p class="mut small">Indian economics allow prices below catalogue levels.</p></div>
+<div class="tile"><h3>Long lead times</h3><p class="mut small">Planned production and stocked core products.</p></div>
+<div class="tile"><h3>Limited customisation</h3><p class="mut small">Custom donors, disease lines and differentiation.</p></div>
+<div class="tile"><h3>Inconsistent counts</h3><p class="mut small">Verified viable-cell count on every CoA.</p></div>
+</div></div></div>
+<div class="band"><div class="wrap">
+<h2 class="cap ruled" style="margin-bottom:24px">SWOT analysis</h2>
+<div class="swot" id="swot"></div>
+</div></div>
+</section>
+
+<!-- FINANCIALS -->
+<section class="page" data-page="financials">
+<div class="ph"><img src="img/qc.jpg" alt=""><h1>Financial Projections</h1></div>
+<div class="band"><div class="wrap">
+<div class="ivhead"><div class="ruled" style="max-width:640px;display:flex;flex-direction:column;gap:12px"><span class="eyebrow">04 · Financials</span><h2 class="cap" id="ftitle"></h2><p class="mut small">Five years from first sales. Immune cells and government incentives are excluded from all scenarios.</p></div>
+<div style="display:flex;flex-direction:column;gap:8px"><div class="seg" id="scen" role="group" aria-label="Scenario"></div><div class="seg" id="meas" role="group" aria-label="Measure"></div><div class="seg" role="group" aria-label="Currency"><button data-cur="inr" aria-pressed="true">₹ INR</button><button data-cur="usd" aria-pressed="false">US$ USD</button></div></div></div>
+<div class="bars" id="bars" aria-live="polite"></div>
+</div></div>
+<div class="band grey"><div class="wrap">
+<h2 class="cap ruled" style="margin-bottom:20px" id="pltitle">Base-case profit and loss</h2>
+<div class="scroll"><table id="pl"></table></div>
+</div></div>
+<div class="band"><div class="wrap" style="display:flex;flex-direction:column;gap:50px">
+<div><h2 class="cap ruled" style="margin-bottom:20px">Scenario comparison</h2><div class="scroll"><table id="sctab"></table></div></div>
+<div><h2 class="cap ruled" style="margin-bottom:20px">Key assumptions</h2><div class="scroll"><table class="stack"><thead><tr><th>Assumption</th><th>Base case</th></tr></thead><tbody>
+<tr><td>Plan capacity</td><td>30,000 vials in Year 1, rising to 1,00,000 in Year 5</td></tr>
+<tr><td>Sell-through</td><td>85% of plan</td></tr>
+<tr><td>Rejects and unsold stock</td><td>10% of production</td></tr>
+<tr><td>Net price to StemDomain</td><td>₹1,06,991 (US$1,114) per vial</td></tr>
+<tr><td>Production cost</td><td>₹40,000 (US$417) per vial</td></tr>
+<tr><td>Freight and insurance</td><td>5% of revenue</td></tr>
+<tr><td>OPEX</td><td>₹30 crore in Year 1, rising to ₹45 crore</td></tr>
+<tr><td>Working capital</td><td>25% of revenue; 70% bank-funded at 10%</td></tr>
+<tr><td>Income tax</td><td>36% effective rate</td></tr>
+</tbody></table></div></div>
+</div></div>
+<div class="band darkband"><div class="wrap">
+<h2 class="cap ruled" style="margin-bottom:24px">Stage-adjusted valuation</h2>
+<div class="val" id="val"></div>
+<p class="small mut" style="margin-top:16px">Year-5 value uses moderated multiples (15–25× PAT, 10–15× EBITDA); earlier stages discount it at venture rates. Indicative only.</p>
+</div></div>
+</section>
+
+<!-- FUNDS & GATES -->
+<section class="page" data-page="funds">
+<div class="ph"><img src="img/clean.jpg" alt=""><h1>Use of Funds &amp; Gates</h1></div>
+<div class="band"><div class="wrap g2" style="align-items:start">
+<div><span class="eyebrow">05 · Use of funds</span><h2 class="cap ruled" style="margin:12px 0 22px">Where the <span class="money" data-cr="85"></span> goes</h2><div id="uof"></div></div>
+<div><h2 class="cap ruled" style="margin-bottom:22px">Phase-1 CAPEX breakdown</h2><div id="capex"></div></div>
+</div></div>
+<div class="band darkband"><div class="wrap"><h2 class="cap ruled" style="margin-bottom:26px">Capital released in four gates</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px" id="gates" role="tablist"></div>
+<div id="gview" style="margin-top:22px;max-width:860px"></div></div></div>
+<div class="band"><div class="wrap">
+<h2 class="cap ruled" style="margin-bottom:24px">Year-1 operating costs</h2><div id="opex"></div>
+<p class="small mut" style="margin-top:12px">OPEX rises to ₹34, 38, 42 and 45 crore in Years 2–5. Year-1 team of 104 people.</p>
+</div></div>
+</section>
+
+<!-- RISKS -->
+<section class="page" data-page="risks">
+<div class="ph"><img src="img/op_cryolab.jpg" alt=""><h1>Risks &amp; Mitigation</h1></div>
+<div class="band"><div class="wrap">
+<div class="ruled" style="max-width:820px;margin-bottom:28px;display:flex;flex-direction:column;gap:14px"><span class="eyebrow">06 · Risk</span><h2 class="cap">The largest risks are regulatory delay and slow adoption</h2><p class="mut">Both are addressed by the phased, gated plan. Filter the register by impact.</p></div>
+<div class="seg" id="rf" role="group" aria-label="Filter by impact" style="margin-bottom:18px"><button data-f="all" aria-pressed="true">All risks</button><button data-f="High" aria-pressed="false">High impact</button><button data-f="Medium" aria-pressed="false">Medium impact</button></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Risk</th><th>Impact</th><th>Likelihood</th><th>Mitigation</th></tr></thead><tbody id="risk"></tbody></table></div>
+</div></div>
+</section>
+
+<!-- ESG -->
+<section class="page" data-page="esg">
+<div class="ph"><img src="img/solar.jpg" alt=""><h1>ESG &amp; Impact</h1></div>
+<div class="band"><div class="wrap">
+<div class="ruled" style="max-width:820px;margin-bottom:34px;display:flex;flex-direction:column;gap:14px"><span class="eyebrow">07 · ESG and impact</span><h2 class="cap">Ethical sourcing, clean operations, lasting impact</h2><p class="mut">StemDomain builds a capability India does not yet have at scale: an export-grade source of traceable, quality-released human cells, in line with Make in India and the national BioE3 policy for biomanufacturing.</p></div>
+<div class="kpis" style="margin-bottom:10px"><div class="kpi"><b>104</b><span>Skilled jobs in Pune</span></div><div class="kpi"><b>5</b><span>Export markets earning foreign exchange</span></div><div class="kpi"><b>35</b><span>Cell types for medical research</span></div><div class="kpi"><b>100%</b><span>Consented, traceable donor material</span></div></div>
+</div></div>
+<div class="band grey"><div class="wrap">
+<div class="g3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))">
+<div class="tile"><span class="small" style="color:var(--red);font-weight:600">ENVIRONMENT</span><h3>Energy and waste</h3><p class="mut small">Renewable power for cleanroom HVAC, closed bioprocessing to cut plastics and media, licensed biomedical waste treatment and reusable dry shippers.</p></div>
+<div class="tile"><span class="small" style="color:var(--red);font-weight:600">SOCIAL</span><h3>People and ethics</h3><p class="mut small">Informed donor consent, anonymisation and ICMR-compliant ethics review; skilled jobs, training and equal-opportunity hiring.</p></div>
+<div class="tile"><span class="small" style="color:var(--red);font-weight:600">GOVERNANCE</span><h3>Oversight and reporting</h3><p class="mut small">Independent quality and ethics committees, board oversight, audit results and transparent ESG reporting to stakeholders.</p></div>
+</div></div></div>
+</section>
+
+<!-- DATA ROOM -->
+<section class="page" data-page="dataroom">
+<div class="band darkband"><div class="wrap g2" style="align-items:center">
+<div class="ruled" style="display:flex;flex-direction:column;gap:16px"><span class="eyebrow" style="color:#c8ccd1">08 · Next step</span><h1 class="cap" style="font-size:clamp(24px,3vw,34px)">Request the Detailed Project Report</h1><p class="mut">Qualified investors can request the full DPR: market analysis, CAPEX and OPEX, product economics, five-year model, risk register and data-room checklist.</p>
+<ul class="mut small" style="margin:0;padding-left:18px"><li>Detailed Project Report (95 pages)</li><li>Five-year financial model with scenarios</li><li>Equipment shortlist and supplier list</li><li>Regulatory and licence roadmap</li></ul>
+<div><a class="btn light" href="#contact" data-topic="Investment">Request access <span class="ar">→</span></a></div></div>
+<img src="img/gal4.jpg" alt="StemDomain team in the cleanroom" style="width:100%;height:380px;object-fit:cover">
+</div></div>
+<div class="band"><div class="wrap center" style="max-width:760px"><p class="small mut">This website is for information only and is not an offer to sell or a solicitation to buy securities. Projections are estimates based on stated assumptions and are not a guarantee of future performance.</p></div></div>
+</section>
+
+
+<!-- FAQ -->
+<section class="page" data-page="faq">
+<div class="band"><div class="wrap" style="max-width:860px"><h1 class="cap" style="font-size:clamp(24px,3vw,34px);margin-bottom:26px;text-align:center">Frequently asked questions</h1><div id="faq"></div></div></div>
+</section>
+
+<!-- CONTACT / PARTNER / CAREERS -->
+<section class="page" data-page="contact">
+<div class="ph"><img src="img/op_cryolab.jpg" alt=""><h1 id="ctitle">Get in Touch</h1></div>
+<div class="band"><div class="wrap g2" style="align-items:start">
+<div class="ruled" style="display:flex;flex-direction:column;gap:14px"><h2 class="cap" id="chead">Have questions? We’re here to help</h2><p class="mut" id="ctext">Tell us about your research, distribution or investment interest and our team will get back to you.</p>
+<p><b>Stem Domain Research Private Limited</b><br><span class="mut">Pune, Maharashtra, India<br>Proposed facility: Biotech Park, Hinjewadi, Pune</span></p></div>
+<div><form class="f" id="form" novalidate>
+<label>Name *<input id="fn" autocomplete="name"><span class="err" id="e-fn"></span></label>
+<label>Organisation<input id="fo" autocomplete="organization"><span class="err"></span></label>
+<label>Email *<input id="fe" type="email" autocomplete="email"><span class="err" id="e-fe"></span></label>
+<label>City / Country<input id="fc"><span class="err"></span></label>
+<label>I am interested in<select id="ft"><option>Buying research cells</option><option>Distribution partnership</option><option>Investment</option><option>Careers</option></select></label>
+<label>Cell product<select id="fp"><option value="">Not specific</option></select></label>
+<label class="full">Message *<textarea id="fm" rows="4"></textarea><span class="err" id="e-fm"></span></label>
+<div class="full"><button class="btn dark" type="submit">Submit</button></div>
+</form>
+<div class="ok" id="ok" role="status"><h3 class="cap" style="margin-bottom:10px">Thank you, <span id="okn"></span></h3><p class="mut">Your enquiry is ready. Online submission will be connected when the website goes live; until then, please share these details with the StemDomain team directly.</p><p style="margin-top:16px"><button class="btn" id="again" type="button">Write another enquiry</button></p></div></div>
+</div></div>
+</section>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="box"><button class="x" id="mx" aria-label="Close">×</button><div id="mbody"></div></div></div>
+<a class="fab" href="#contact"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Contact Us</a>
+
+<footer><div class="wrap">
+<div class="fcols">
+<div><h4>ABOUT US</h4><a href="#about">Our Story</a><a href="#team">Leadership Team</a><a href="#facility">Our Facility</a><a href="#quality">Quality &amp; Compliance</a><a href="#faq">FAQs</a></div>
+<div><h4>CELL PORTFOLIO</h4><a href="#portfolio-m">Mesenchymal Stem Cells</a><a href="#portfolio-b">CD34+ Blood Stem Cells</a><a href="#portfolio-i">iPSC Lines</a><a href="#portfolio-d">iPSC-Derived Cells</a><a href="#portfolio-x">Immune Cells</a></div>
+<div><h4>INVESTORS</h4><a href="#investors">Investor Overview</a><a href="#market">Market Opportunity</a><a href="#financials">Financial Projections</a><a href="#funds">Use of Funds &amp; Gates</a><a href="#risks">Risks &amp; Mitigation</a><a href="#dataroom">Request the DPR</a></div>
+<div><h4>COMPANY</h4><a href="#process">How We Work</a><a href="#markets">Global Markets</a><a href="#esg">ESG &amp; Impact</a></div>
+<div><h4>CONTACT US</h4><a href="#contact">Get in Touch</a><a href="#partner">Partner With Us</a><a href="#careers">Careers</a></div>
+</div>
+<p style="margin-top:40px;color:#666">Proposed project: the Hinjewadi facility and all figures, timelines and plans on this website are proposed and subject to final approval. All products are for Research Use Only. © 2026 Stem Domain Research Private Limited.</p>
+</div></footer>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FAM={M:'Mesenchymal stem cells',B:'CD34+ blood stem cells',I:'iPSC lines',D:'iPSC-derived cells',S:'Specialised cells',X:'Immune cells'};
+const PH={1:'Phase 1 · Year 1',2:'Phase 2 · Years 2–3',3:'Phase 3 · Year 3+',4:'Immune expansion'};
+const C=[
+['Umbilical-cord MSC','M','Umbilical cord tissue (Wharton’s jelly)',1,'Regenerative medicine, immunomodulation and exosome research','Qualified sourcing, traceable production'],
+['Bone-marrow MSC','M','Bone-marrow aspirate',1,'The benchmark MSC for pharma, CROs and universities','Indian-source manufacturing, custom donor specifications'],
+['Fibroblast-derived iPSC','I','Dermal fibroblasts, reprogrammed',1,'Drug discovery, disease modelling and differentiation','Custom line development'],
+['Cord-blood CD34+','B','Umbilical cord blood',1,'Blood cancer, gene therapy and haematology research','Research-grade supply with donor documentation'],
+['Adipose MSC','M','Adipose (fat) tissue',1,'Regenerative and cosmetic research','Integrated MSC portfolio'],
+['PBMC-derived iPSC','I','Peripheral blood mononuclear cells, reprogrammed',1,'Drug screening and patient-like disease models','Additional source options'],
+['Placental / amniotic MSC','M','Placenta and amniotic membrane',1,'Immunology and tissue-repair research','Specialised product development'],
+['Dental-pulp MSC','M','Dental pulp',2,'Neural, bone and dental regeneration research','Additional portfolio choice'],
+['Peripheral-blood CD34+','B','Mobilised peripheral blood',2,'Haematopoiesis and transplant research','Custom sourcing, batch availability'],
+['Disease-specific iPSC','I','Donor cells with defined disease background',2,'Disease modelling and target validation','Custom disease-model development'],
+['Neural stem cells','S','Derived neural progenitors',2,'Neurodevelopment and neurotoxicity studies','Integrated supply'],
+['iPSC cardiomyocytes','D','Differentiated from iPSC lines',3,'Cardiac drug screening and cardiotoxicity testing','Competitive supply, custom batches'],
+['iPSC neurons','D','Differentiated from iPSC lines',3,'Parkinson’s, Alzheimer’s and ALS models','Custom neuronal models'],
+['iPSC hepatocytes','D','Differentiated from iPSC lines',3,'Liver toxicity and drug metabolism studies','Research supply, customisation'],
+['iPSC microglia','D','Differentiated from iPSC lines',3,'Neuro-inflammation research','Portfolio integration'],
+['iPSC endothelial cells','D','Differentiated from iPSC lines',2,'Vascular biology and angiogenesis assays','Custom batch and donor options'],
+['Pancreatic beta progenitors','D','Differentiated from iPSC lines',3,'Diabetes and insulin-producing cell research','Development and research partnerships'],
+['RPE cells','D','iPSC-derived retinal pigment epithelium',3,'Macular degeneration research','Custom research lines'],
+['Limbal epithelial cells','S','Limbal tissue',2,'Corneal repair research','R&D supply'],
+['Keratinocytes','S','Skin tissue',2,'Skin biology, wound healing and toxicity testing','Integrated skin-cell portfolio'],
+['Chondrocytes','S','Cartilage tissue',2,'Cartilage repair and osteoarthritis research','Custom cartilage research products'],
+['Osteoprogenitors','S','Bone-forming progenitors',2,'Bone regeneration research','Integrated bone research portfolio'],
+['Skeletal myoblasts','S','Skeletal muscle tissue',2,'Muscle disease and regeneration research','Custom research batches'],
+['Endothelial colony-forming cells','S','Peripheral or cord blood',2,'Vascular repair research','Additional vascular product'],
+['iPSC renal progenitors','D','Differentiated from iPSC lines',3,'Kidney disease and nephrotoxicity research','Differentiated-cell development'],
+['PBMC','X','Peripheral blood, density gradient',4,'Pharma, CRO, university and assay labs','Shared donor network with PBMC iPSC'],
+['CD3+ T cells','X','Peripheral blood, from PBMCs',4,'Immunology research','Consistent donor documentation'],
+['CD4+ T cells','X','Peripheral blood, from PBMCs',4,'Immunology and vaccine research','Consistent donor documentation'],
+['CD8+ T cells','X','Peripheral blood, from PBMCs',4,'Immuno-oncology','Consistent donor documentation'],
+['Regulatory T cells (Tregs)','X','PBMCs (CD4+CD25+CD127low)',4,'Autoimmunity and transplant research','Specialised isolation'],
+['NK cells','X','Peripheral blood, from PBMCs',4,'Immuno-oncology and cytotoxicity assays','Specialised isolation'],
+['CD14+ monocytes','X','Peripheral blood, from PBMCs',4,'Inflammation and innate immunity','Consistent donor documentation'],
+['CD19+ B cells','X','Peripheral blood, from PBMCs',4,'Antibody research and immunology','Consistent donor documentation'],
+['Monocyte-derived macrophages','X','Monocytes cultured with M-CSF (6–7 days)',4,'Inflammation and infection research','Ready-differentiated product'],
+['Monocyte-derived dendritic cells','X','Monocytes cultured with GM-CSF and IL-4 (5–7 days)',4,'Vaccine and immunotherapy research','Ready-differentiated product']
+].map((r,i)=>({id:i+1,n:String(i+1).padStart(2,'0'),name:r[0],k:r[1],src:r[2],ph:r[3],use:r[4],edge:r[5]}));
+
+/* routing */
+const CT={contact:['Get in Touch','Have questions? We’re here to help','Tell us about your research, distribution or investment interest and our team will get back to you.','Buying research cells'],
+partner:['Partner With Us','Become a StemDomain distribution partner','We are building a network of specialist distributors in the USA, Japan, the UK, Germany, Switzerland and India. Tell us about your company and territory.','Distribution partnership'],
+careers:['Careers','Join a growing team of cell scientists','At full operation StemDomain plans 104 skilled roles across production, quality control, quality assurance and operations. Share your profile and area of interest.','Careers']};
+const st={fam:'All',q:''};
+function route(){let h=location.hash.slice(1)||'home';let id=h;
+if(h.startsWith('portfolio')){id='portfolio';const k=h.split('-')[1];st.fam=k&&FAM[k.toUpperCase()]?k.toUpperCase():'All';st.q='';$('#q').value='';drawCells()}
+if(CT[h]){id='contact';const c=CT[h];$('#ctitle').textContent=c[0];$('#chead').textContent=c[1];$('#ctext').textContent=c[2];$('#ft').value=c[3]}
+if(!$$('.page').some(p=>p.dataset.page===id))id='home';
+$$('.page').forEach(p=>p.classList.toggle('on',p.dataset.page===id));
+const grp={about:'about',team:'about',facility:'about',quality:'about',faq:'about',portfolio:'portfolio',process:'process',markets:'markets',investors:'investors',market:'investors',business:'investors',competition:'investors',financials:'investors',funds:'investors',risks:'investors',esg:'investors',dataroom:'investors',contact:'contact'}[id];
+$$('.mi').forEach(m=>{m.classList.toggle('on',m.dataset.g===grp);m.classList.remove('open')});
+$('#nav').classList.remove('open');$('#burger').setAttribute('aria-expanded','false');
+$('.fab').style.display=id==='contact'?'none':'';
+window.scrollTo(0,0);setTimeout(observe,60)}
+addEventListener('hashchange',route);
+$('#burger').addEventListener('click',()=>{const o=$('#nav').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)});
+$$('.mi>button').forEach(b=>b.addEventListener('click',e=>{const m=b.parentElement,o=!m.classList.contains('open');$$('.mi').forEach(x=>x.classList.remove('open'));m.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}));
+document.addEventListener('click',e=>{if(!e.target.closest('.mi'))$$('.mi').forEach(x=>x.classList.remove('open'))});
+
+/* reveal + counters + bars */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;io.unobserve(t);
+if(t.dataset.count){const end=+t.dataset.count,inr=!!t.dataset.in,t0=performance.now();const tick=n=>{const k=Math.min(1,(n-t0)/1400),v=Math.round(end*(1-(1-k)**3));t.textContent=inr?v.toLocaleString('en-IN'):v;if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick);const bar=t.nextElementSibling;if(bar)bar.style.setProperty('--w',bar.style.getPropertyValue('--t'))}
+else t.classList.add('in')}),{threshold:.15});
+function observe(){$$('.page.on .reveal:not(.in), .page.on [data-count]').forEach(el=>io.observe(el))}
+
+/* slider */
+{const sl=$$('#slider .slide');let cur=0,timer;const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('#sdots').innerHTML=sl.map((_,i)=>`<button aria-label="Go to slide ${i+1}"></button>`).join('');const dots=$$('#sdots button');
+function show(i){cur=(i+sl.length)%sl.length;sl.forEach((s,k)=>{const on=k===cur;s.classList.toggle('on',on);on?s.removeAttribute('aria-hidden'):s.setAttribute('aria-hidden','true');s.querySelector('.more').tabIndex=on?0:-1;if(on)s.querySelectorAll('img,.sc>*').forEach(c=>{c.style.animation='none';void c.offsetWidth;c.style.animation=''})});dots.forEach((d,k)=>d.setAttribute('aria-current',k===cur))}
+function play(){clearInterval(timer);if(!red)timer=setInterval(()=>show(cur+1),6000)}
+$('#snext').addEventListener('click',()=>{show(cur+1);play()});$('#sprev').addEventListener('click',()=>{show(cur-1);play()});
+dots.forEach((d,k)=>d.addEventListener('click',()=>{show(k);play()}));
+const box=$('#slider');box.addEventListener('mouseenter',()=>clearInterval(timer));box.addEventListener('mouseleave',play);box.addEventListener('focusin',()=>clearInterval(timer));
+let x0=null;box.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});box.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>45){show(cur+(dx<0?1:-1));play()}x0=null});
+show(0);play()}
+
+/* portfolio */
+function drawCells(){
+$('#fams').innerHTML=['All',...Object.keys(FAM)].map(k=>`<button class="chip" data-k="${k}" aria-pressed="${st.fam===k}">${k==='All'?'All':FAM[k]} (${k==='All'?C.length:C.filter(c=>c.k===k).length})</button>`).join('');
+const q=st.q.trim().toLowerCase();const L=C.filter(c=>(st.fam==='All'||c.k===st.fam)&&(!q||(c.name+' '+FAM[c.k]+' '+c.src+' '+c.use).toLowerCase().includes(q)));
+$('#count').textContent=`Showing ${L.length} of ${C.length} cell categories`;
+$('#cells').innerHTML=L.length?L.map(c=>`<button class="cell" data-id="${c.id}"><small>${c.n} · ${FAM[c.k]}</small><b>${esc(c.name)}</b><span>${PH[c.ph]}</span></button>`).join(''):'<p class="mut">No cells match your search.</p>'}
+$('#fams').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){st.fam=b.dataset.k;drawCells()}});
+$('#q').addEventListener('input',e=>{st.q=e.target.value;drawCells()});
+$('#cells').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)openCell(+b.dataset.id)});
+
+/* modal */
+let lastF=null;
+function openM(html){if(!$('#modal').classList.contains('on'))lastF=document.activeElement;$('.box').style.maxWidth='';$('#mbody').innerHTML=html;$('#modal').classList.add('on');$('#mx').focus()}
+function closeM(){$('#modal').classList.remove('on');lastF&&lastF.focus()}
+function openCell(id){const c=C[id-1];openM(`<small class="mut" style="letter-spacing:.12em;text-transform:uppercase">${FAM[c.k]} · SD-${c.n}</small><h2 id="mt" class="cap" style="margin:8px 0 0;font-size:24px">${esc(c.name)}</h2>
+<dl><dt>Source</dt><dd>${esc(c.src)}</dd><dt>Research use</dt><dd>${esc(c.use)}</dd><dt>Our difference</dt><dd>${esc(c.edge)}</dd><dt>Release</dt><dd>Verified viable-cell count on CoA; sterility and mycoplasma tested</dd><dt>Availability</dt><dd>${c.ph===4?'Planned expansion, subject to export clearance':c.ph===1?'Launch product, planned from month 13':PH[c.ph]}</dd></dl>
+<p class="small mut" style="margin-bottom:18px">For Research Use Only. Not for use in humans.</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn dark" data-quote="${c.id}">Request a quote</button>${id>1?`<button class="btn" data-nav="${id-1}">← Previous</button>`:''}${id<C.length?`<button class="btn" data-nav="${id+1}">Next →</button>`:''}</div>`)}
+$('#mx').addEventListener('click',closeM);
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')return closeM();const n=e.target.closest('[data-nav]');if(n)openCell(+n.dataset.nav);const g=e.target.closest('[data-g]');if(g)openGal(+g.dataset.g);
+const q=e.target.closest('[data-quote]');if(q){const c=C[+q.dataset.quote-1];closeM();location.hash='contact';setTimeout(()=>{$('#ft').value='Buying research cells';$('#fp').value=c.name},0)}});
+addEventListener('keydown',e=>{if($('#modal').classList.contains('on')&&e.key==='Escape')closeM()});
+
+/* gallery */
+const GAL=[['gal1','Autoclave loading in the sterile area'],['gal2','Material transfer through the pass box'],['gal3','Entry to the cleanroom in sterile garments'],['gal4','Team briefing in the cleanroom corridor'],['gal5','Cleanroom team at work'],['gal6','Scientists at the ultra-low freezer']];
+$('#gal').innerHTML=GAL.map((g,i)=>`<button data-gi="${i}" aria-label="Open ${g[1]}"><img src="img/${g[0]}.jpg" alt="${g[1]}" loading="lazy"></button>`).join('');
+function openGal(i){i=(i+GAL.length)%GAL.length;const g=GAL[i];openM(`<div class="lb"><img src="img/${g[0]}.jpg" alt="${g[1]}"><p class="small mut" style="margin:12px 0" id="mt">${g[1]}</p><div style="display:flex;gap:10px"><button class="btn" data-g="${i-1}">← Previous</button><button class="btn" data-g="${i+1}">Next →</button></div></div>`);$('.box').style.maxWidth='900px'}
+$('#gal').addEventListener('click',e=>{const b=e.target.closest('[data-gi]');if(b)openGal(+b.dataset.gi)});
+$('#mx').addEventListener('click',()=>{$('.box').style.maxWidth=''});
+
+/* accordions */
+const acc=a=>a.map((x,i)=>`<details${i?'':' open'}><summary>${x[0]}</summary><div>${x[1]}</div></details>`).join('');
+$('#std').innerHTML=acc([['Verified viable-cell count','Every vial carries its specified viable-cell count on the Certificate of Analysis.'],['Donor-to-vial traceability','Chain of identity and custody records for every donor and batch.'],['Ethical, consented sourcing','Informed consent, anonymisation and ICMR-compliant ethics review for all tissue.'],['Product-specific release testing','Sterility, mycoplasma, identity and functional tests before release.'],['Validated cold chain','Controlled-rate freezing and qualified shipping lanes to every market.']]);
+$('#lic').innerHTML=acc([['1. Company, site and partner agreements','Legal foundation for the facility and partner laboratory.'],['2. MPCB consent and biomedical waste authorisation','Environmental and waste compliance with licensed treatment partners.'],['3. Ethics and stem cell research committee registration','Donor consent and tissue sourcing approvals.'],['4. Regulatory classification and CDSCO / state licence','Legal permission for each product type, where applicable.'],['5. ISO 14644 cleanrooms; ISO 9001 (ISO 13485-aligned) QMS','Facility and quality-system credibility.'],['6. Export permissions for human biological material','Lawful shipment and destination import pathways.'],['7. Customer and third-party audits','Approved-supplier status with pharma buyers.']]);
+$('#faq').innerHTML=acc([['What will StemDomain manufacture?','35 categories of research-grade human cells: MSCs, CD34+ blood stem cells, iPSCs, iPSC-derived cells and immune cells, launched in phases.'],['Are the cells used to treat patients?','No. All products are for Research Use Only and are not for use in humans. Any clinical use needs its own regulatory pathway and approvals.'],['Where will the facility be?','StemDomain’s proposed manufacturing centre will be built in Biotech Park, Hinjewadi, Pune, Maharashtra.'],['When will products be available?','Set-up and qualification take 12 months; the seven launch products are planned for sale from month 13.'],['Which countries will you supply?','The USA, Japan, the UK, Germany, Switzerland and India, directly and through distributors.'],['How is donor tissue sourced?','Only with informed donor consent and ethics approval, under signed agreements with source hospitals. Donor identity is anonymised.'],['Can I become a distributor?','Yes. Use the Partner With Us page to tell us about your company and territory.']]);
+
+/* process */
+const STEPS=[['Sourcing','Tissue and blood are collected only with informed donor consent, ethics approval and anonymisation, under agreements with source hospitals.','op_lab_in'],['Isolation','Cells are isolated in biosafety cabinets inside ISO-classified cleanrooms with validated air handling.','clean'],['Expansion','Cells are expanded in incubators and closed bioreactor systems under controlled, documented conditions.','op_bioreactor'],['Quality control','Each batch is tested for sterility, mycoplasma, identity, viability and product-specific functions.','qc'],['Cryopreservation','Vials are frozen at a controlled rate and stored in liquid-nitrogen vapour with continuous monitoring.','op_cryolab'],['Release and dispatch','Every vial ships with a Certificate of Analysis in qualified dry shippers with temperature data loggers.','export']];
+$('#steps').innerHTML=STEPS.map((s,i)=>`<div class="alt${i%2?' rev':''} reveal"><div class="tx"><span class="small" style="color:var(--red);font-weight:600;letter-spacing:.12em">STEP ${i+1}</span><h3 class="cap">${s[0]}</h3><p class="mut small">${s[1]}</p></div><img src="img/${s[2]}.jpg" alt="${s[0]}" loading="lazy"></div>`).join('');
+
+/* markets */
+const MK=[['USA','Wave 1','Largest research and pharma market; strong demand for MSCs, CD34+ and iPSC lines.'],['Japan','Wave 1','Global leader in iPSC and regenerative research.'],['United Kingdom','Wave 1','Leading universities and cell and gene therapy hubs.'],['Germany','Wave 2','Major pharma R&D and biotech clusters.'],['Switzerland','Wave 2','Global pharma headquarters and contract research organisations.'],['India','Wave 1','Fast-growing biotech, CRO and academic demand; first market for immune cells.']];
+$('#mk').innerHTML=MK.map(m=>`<div style="border-top:1px solid #222;padding-top:16px;display:flex;flex-direction:column;gap:6px"><span class="small" style="color:var(--red);font-weight:600">${m[1]}</span><h3 class="cap" style="font-size:17px">${m[0]}</h3><p class="mut small">${m[2]}</p><a class="small" href="#contact">Enquire →</a></div>`).join('');
+
+/* form */
+$('#fp').innerHTML+=C.map(c=>`<option>${esc(c.name)}</option>`).join('');
+$('#form').addEventListener('submit',e=>{e.preventDefault();let ok=true;const chk=(id,c,m)=>{$('#e-'+id).textContent=c?'':m;if(!c)ok=false};
+chk('fn',$('#fn').value.trim().length>1,'Please enter your name.');chk('fe',/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('#fe').value.trim()),'Please enter a valid email address.');chk('fm',$('#fm').value.trim().length>9,'Please write a short message (at least 10 characters).');
+if(!ok)return;$('#okn').textContent=$('#fn').value.trim();$('#form').style.display='none';$('#ok').classList.add('on')});
+$('#again').addEventListener('click',()=>{$('#form').reset();$('#form').style.display='';$('#ok').classList.remove('on')});
+
+
+/* banner videos: play only on the visible page */
+const redM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function vids(){$$('.ph video').forEach(v=>{const on=v.closest('.page').classList.contains('on');if(on&&!redM){v.preload='auto';const pr=v.play();pr&&pr.catch(()=>{})}else v.pause()})}
+addEventListener('hashchange',()=>setTimeout(vids,30));
+
+/* ===== investor pages ===== */
+let CUR='inr';try{CUR=localStorage.getItem('sd_cur')||'inr'}catch(e){}
+const FX=96;
+const fm=(cr,dec)=>{if(CUR==='usd'){const m=cr*10/FX;return 'US$'+(Math.abs(m)>=100?Math.round(m).toLocaleString('en-US'):m.toFixed(1))+'M'}
+const v=Math.abs(cr)>=100||dec===0?Math.round(cr).toLocaleString('en-IN'):(+cr.toFixed(dec??1)).toLocaleString('en-IN');return '₹'+v+' Cr'};
+const fmN=cr=>cr<0?'('+fm(-cr)+')':fm(cr);
+function drawMoney(){$$('.money').forEach(el=>el.textContent=fm(+el.dataset.cr));$$('[data-cur]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cur===CUR))}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-cur]');if(!b)return;CUR=b.dataset.cur;try{localStorage.setItem('sd_cur',CUR)}catch(er){}drawMoney();drawF();drawPL();drawSc();drawVal();drawBars2()});
+
+/* market */
+const MKT=[['Mesenchymal stem cells (MSCs)',3.37,'12.9% CAGR to 2034','5 products'],['iPSCs and iPSC-derived cells',1.92,'10.2% CAGR to 2035','11 products'],['Human primary cells',0.82,'9.3% CAGR to 2035','6 products']];
+$('#mbars').innerHTML=MKT.map(m=>`<div class="mrow"><div><b>${m[0]}</b><span class="small mut">${m[3]} · ${m[2]}</span></div><div class="mt"><div class="mf" style="--w:${m[1]/3.37*100}%"></div></div><b class="mv">US$${m[1].toFixed(2)}B</b></div>`).join('')+
+`<div class="mrow"><div><b>Haematopoietic and neural stem cells</b><span class="small mut">3 products · 16.3% CAGR to 2032</span></div><div class="small mut" style="align-self:center">Part of the US$17.0B global stem cells market</div><b class="mv">—</b></div>`;
+const CTRY=[['USA','US$5.13B stem cells market (2024). North America holds 51% of primary-cell and 42% of iPSC demand; FDA plan to phase out animal testing (April 2025).','iPSC cardiomyocytes, hepatocytes, neurons; MSCs; CD34+'],['Japan','US$0.89B market growing 14.3% a year. Research institutes and the Kyoto iPS programme lead demand.','iPSC lines, RPE cells, MSCs'],['United Kingdom','Stem cell therapy market forecast to grow 13.3% a year to 2034, above the US rate.','MSCs, iPSC-derived and primary cells'],['Germany','Forecast growth of about 11.5% a year; the EU Biotech Act supports cell and gene therapy.','MSCs, primary cells, CD34+'],['Switzerland','Home of major pharma R&D and cell suppliers, the largest buyers of research cells.','iPSC-derived cells, MSCs'],['India','Fast-growing biotech, CRO and academic demand; first market for immune cells.','MSCs, CD34+, immune cells']];
+$('#ctry').innerHTML=CTRY.map(c=>`<div class="tile"><h3>${c[0]}</h3><p class="mut small">${c[1]}</p><p class="small"><b>Best fit:</b> ${c[2]}</p></div>`).join('');
+
+/* unit economics */
+const UE=[['End-customer list price',213982,'full'],['Distributor margin (50%)',-106991,'d'],['Net price to StemDomain',106991,'sub'],['Production cost (incl. 10% rejects)',-44444,'d'],['Freight, packaging, insurance (5%)',-5350,'d'],['Contribution per vial sold',57197,'tot']];
+function drawUE(){$('#ue').innerHTML=UE.map(u=>{const w=Math.abs(u[1])/213982*100;return `<div class="uer ${u[2]}"><span>${u[0]}</span><div class="mt"><div class="mf${u[1]<0?' neg':''}" style="--w:${w}%"></div></div><b>${u[1]<0?'−':''}₹${Math.abs(u[1]).toLocaleString('en-IN')}<small> · US$${Math.round(Math.abs(u[1])/FX).toLocaleString('en-US')}</small></b></div>`}).join('')}
+drawUE();
+
+/* price explorer */
+const PM=[['Switzerland','CHF'],['USA','US$'],['Japan','¥'],['United Kingdom','£'],['Germany','€'],['India','₹']];
+const PR=[["Umbilical-cord MSC","1,452","1,816","287,000","1,354","1,614","1,74,300"],["Bone-marrow MSC","1,541","1,926","304,000","1,437","1,712","1,84,900"],["Fibroblast-derived iPSC","3,120","3,900","616,000","2,909","3,467","3,74,400"],["Cord-blood CD34+","4,192","5,241","828,000","3,910","4,659","5,03,100"],["Adipose MSC","1,151","1,439","227,000","1,073","1,279","1,38,100"],["PBMC-derived iPSC","3,120","3,900","616,000","2,909","3,467","3,74,400"],["Placental / amniotic MSC","1,462","1,828","289,000","1,364","1,625","1,75,500"],["Dental-pulp MSC","1,462","1,828","289,000","1,364","1,625","1,75,500"],["Peripheral-blood CD34+","3,315","4,144","655,000","3,091","3,684","3,97,800"],["Disease-specific iPSC","3,900","4,875","770,000","3,637","4,334","4,68,000"],["Neural stem cells","1,950","2,438","385,000","1,818","2,167","2,34,000"],["iPSC cardiomyocytes","975","1,219","193,000","909","1,083","1,17,000"],["iPSC neurons","2,340","2,925","462,000","2,182","2,600","2,80,800"],["iPSC hepatocytes","2,535","3,169","501,000","2,364","2,817","3,04,200"],["iPSC microglia","975","1,219","193,000","909","1,083","1,17,000"],["iPSC endothelial cells","1,560","1,950","308,000","1,455","1,734","1,87,200"],["Pancreatic beta progenitors","2,925","3,656","578,000","2,728","3,250","3,51,000"],["RPE cells","2,340","2,925","462,000","2,182","2,600","2,80,800"],["Limbal epithelial cells","1,755","2,194","347,000","1,637","1,950","2,10,600"],["Keratinocytes","1,055","1,319","208,000","984","1,172","1,26,600"],["Chondrocytes","1,170","1,462","231,000","1,091","1,300","1,40,400"],["Osteoprogenitors","1,365","1,706","270,000","1,273","1,517","1,63,800"],["Skeletal myoblasts","1,636","2,045","323,000","1,525","1,818","1,96,300"],["ECFC","1,365","1,706","270,000","1,273","1,517","1,63,800"],["iPSC renal progenitors","2,925","3,656","578,000","2,728","3,250","3,51,000"]];
+$('#peP').innerHTML=PR.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');$('#peM').innerHTML=PM.map((m,i)=>`<option value="${i}"${i===1?' selected':''}>${m[0]}</option>`).join('');
+function drawPE(){const p=PR[+$('#peP').value],m=+$('#peM').value;$('#peV').textContent=PM[m][1]+' '+p[m+1];$('#peN').textContent=`${p[0]} · ${PM[m][0]} · 5 million-cell vial`}
+$('#peP').addEventListener('change',drawPE);$('#peM').addEventListener('change',drawPE);drawPE();
+
+/* competition */
+const COMP={intl:[['STEMCELL Technologies','Canada','MSCs, CD34+, cardiomyocytes, neurons, iPSCs','Very extensive catalogue','Indian manufacturing, customised supply'],['PromoCell','Germany','Bone-marrow, adipose, cord MSCs; CD34+','Well-characterised donor products','Broader integrated portfolio'],['ATCC','USA','MSCs, iPSCs, neural progenitors, cell lines','Established reference repository','Specialised differentiated cells, service'],['FUJIFILM Cellular Dynamics','USA','iPSC cardiomyocytes, neurons, hepatocytes','Specialist iPSC differentiation','Broader multi-category platform'],['Lonza','Switzerland','Primary cells, MSCs, manufacturing technology','Global pharma relationships','Focused portfolio, customised supply']],
+ind:[['Regrow Biosciences','India','Cartilage, bone and epithelial cell therapies','Indian clinical-product experience','Broader RUO portfolio for research'],['Stempeutics Research','India','MSC-based therapeutic products','Approved products, pharma partnerships','Multiple research-grade categories'],['REPROCELL / Bioserve India','India','iPSCs, MSCs, iPSC-derived neurons','International catalogue','Local production, customisation'],['NCCS','India','Cell lines, preservation, research resources','Scientific credibility','Commercial manufacturing, export service'],['Life Technologies India','India','Reagents and cell-culture products','Established distribution','Specialised human cells, not reagents']]};
+let cr='intl';function drawComp(){$('#comp').innerHTML=COMP[cr].map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('');$$('#compTabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===cr))}
+$('#compTabs').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){cr=b.dataset.r;drawComp()}});drawComp();
+const SW=[['Strengths','s',['Production cost of about ₹40,000 per vial against international prices of ₹1.2–5 lakh','35 cell types from one supplier','Pune location near NCCS, IISER and pharma companies','Capital-efficient ₹50 crore Phase-1 CAPEX']],
+['Weaknesses','w',['New brand without international references yet','ISO, GMP and export licences still to be obtained','Distributors keep 50% of the list price','Volume plan needs 5–10% of the global research-cell market']],
+['Opportunities','o',['FDA plan to phase out animal testing lifts demand for human cells','MSC and iPSC markets growing 9–13% a year','US and EU buyers seeking China+1 suppliers','Government support: DBT/BIRAC, Make in India, export incentives']],
+['Threats','t',['Large competitors: Lonza, Thermo Fisher, ATCC, FUJIFILM CDI','Strict ICMR/CDSCO rules and changing import rules','One failed batch can damage the brand','Cold-chain delays, price and currency pressure']]];
+$('#swot').innerHTML=SW.map(s=>`<div class="sw ${s[1]}"><h3>${s[0]}</h3><ul>${s[2].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+/* financials */
+const S={base:{n:'Base case',rev:[272.83,500.18,682.07,818.48,909.42],eb:[115.85,233.40,326.63,395.56,441.17],pat:[67.89,140.57,196.60,239.19,267.37]},down:{n:'Downside',rev:[173.33,318,433,520,577.75],eb:[47,107,154,188,210.53],pat:[24.72,61,90,110,123.47]},severe:{n:'Severe',rev:[102.71,188,257,308,342.37],eb:[1,23,39,51,58.03],pat:[-5.89,9,19,26,30.10]}};
+const MS={rev:'Revenue',eb:'EBITDA',pat:'Profit after tax'};let sc='base',me='rev';
+function drawF(){$('#scen').innerHTML=Object.keys(S).map(k=>`<button data-s="${k}" aria-pressed="${k===sc}">${S[k].n}</button>`).join('');
+$('#meas').innerHTML=Object.keys(MS).map(k=>`<button data-m="${k}" aria-pressed="${k===me}">${MS[k]}</button>`).join('');
+const v=S[sc][me],mx=Math.max(...S.base[me]);$('#ftitle').textContent=`Year-5 ${MS[me].toLowerCase()} of ${fm(v[4])} (${S[sc].n.toLowerCase()})`;
+$('#bars').innerHTML=v.map((x,i)=>`<div class="bar"><span>Year ${i+1}</span><div class="t"><div class="f${x<0?' neg':''}" style="width:${Math.max(1,Math.abs(x)/mx*100)}%"></div></div><span class="v">${fmN(x)}</span></div>`).join('')}
+$('#scen').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){sc=b.dataset.s;drawF()}});
+$('#meas').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){me=b.dataset.m;drawF()}});
+const PL=[['Vials sold',[25500,46750,63750,76500,85000],'n'],['Revenue',[272.83,500.18,682.07,818.48,909.42]],['Production cost',[113.33,207.78,283.33,340,377.78]],['Freight and insurance',[13.64,25.01,34.10,40.92,45.47]],['Gross profit',[145.85,267.40,364.63,437.56,486.17],'b'],['OPEX',[30,34,38,42,45]],['EBITDA',[115.85,233.40,326.63,395.56,441.17],'b'],['Depreciation',[5,5,7.5,7.5,7.5]],['Working-capital interest',[4.77,8.75,11.94,14.32,15.91]],['Profit before tax',[106.08,219.64,307.19,373.73,417.76]],['Tax (36%)',[38.19,79.07,110.59,134.54,150.39]],['Profit after tax',[67.89,140.57,196.60,239.19,267.37],'b']];
+function drawPL(){$('#pltitle').textContent='Base-case profit and loss ('+(CUR==='usd'?'US$ million':'₹ crore')+')';
+const f=x=>CUR==='usd'?(x*10/FX).toFixed(1):x.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+$('#pl').innerHTML='<thead><tr><th></th>'+[1,2,3,4,5].map(y=>`<th class="num">Year ${y}</th>`).join('')+'</tr></thead><tbody>'+PL.map(r=>`<tr${r[2]==='b'?' class="hl"':''}><td>${r[0]}</td>${r[1].map(x=>`<td class="num">${r[2]==='n'?x.toLocaleString('en-IN'):f(x)}</td>`).join('')}</tr>`).join('')+'</tbody>'}
+const SC=[['Sell-through / price / cost','85% / plan / plan','60% / −10% / +10%','40% / −20% / +25%'],['Year-1 revenue',272.83,173.33,102.71],['Year-5 revenue',909.42,577.75,342.37],['Year-5 EBITDA',441.17,210.53,58.03],['Year-5 PAT',267.37,123.47,30.10],['5-year cumulative PAT',911.62,409.58,78.29],['Year-5 PAT margin','29.4%','21.4%','8.8%'],['Payback on funding','~16 months of sales','~2.2 years','Beyond 5 years']];
+function drawSc(){$('#sctab').innerHTML='<thead><tr><th></th><th class="num">Base</th><th class="num">Downside</th><th class="num">Severe</th></tr></thead><tbody>'+SC.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(x=>`<td class="num">${typeof x==='number'?fmN(x):x}</td>`).join('')}</tr>`).join('')+'</tbody>'}
+const VAL=[['Today','Pre-revenue; Year-5 value discounted at 35% for 6 years',696,1099],['After Gate 3','Pilots and LOIs, about 18 months; discounted at 30%',1293,2042],['Year 5','Base case delivered; P/E and EV/EBITDA average',4211,6651]];
+function drawVal(){$('#val').innerHTML=VAL.map(v=>`<div class="vt"><span class="small" style="letter-spacing:.12em;text-transform:uppercase;color:#aab">${v[0]}</span><b>${fm(v[2],0)} – ${fm(v[3],0)}</b><span class="small mut">${v[1]}</span></div>`).join('')}
+
+/* funds */
+const UOF=[['Phase-1 CAPEX',50,'Gates 1–2'],['Pre-operative OPEX (12-month set-up)',20,'Gates 1–2'],['Working capital (first 6 months of sales)',10,'Gate 3'],['Contingency',5,'As needed']];
+const CAPEX=[['Cleanroom and HVAC fit-out',17],['Production equipment',16],['QC laboratory',7],['Utilities',4],['Cryostorage',3],['Validation, LIMS/QMS and IT',1.5],['Contingency',1.5]];
+const OPEX=[['Salaries and benefits (104 staff)',15],['Utilities and power',4],['QC consumables and testing',2.5],['Facility lease and maintenance',2],['Equipment AMC and calibration',2],['Sales, marketing and samples',1.2],['Regulatory and certification',1],['Insurance',0.8],['IT, LIMS and administration',0.8],['iPSC licensing and royalties',0.7]];
+const hb=(arr,tot,extra)=>arr.map(r=>`<div class="hb"><div class="hl1"><span>${r[0]}</span><b>${fm(r[1])}</b></div><div class="mt"><div class="mf" style="--w:${r[1]/tot*100}%"></div></div>${extra&&r[2]?`<span class="small mut">${Math.round(r[1]/tot*100)}% · released at ${r[2]}</span>`:''}</div>`).join('');
+function drawBars2(){$('#uof').innerHTML=hb(UOF,85,1);$('#capex').innerHTML=hb(CAPEX,17);$('#opex').innerHTML='<div class="g2" style="gap:0 40px">'+hb(OPEX,15)+'</div>';$$('.mf').forEach(m=>m.style.width=m.style.getPropertyValue('--w'))}
+const G=[['Gate 1','Before commitment',10,'Design, key hires, pilot work','Ownership and promoter checks, site and lease rights, partner due diligence, regulatory classification, independent technical review and vendor quotations.'],['Gate 2','Before fit-out',55,'Fit-out and equipment','Launch products frozen, validated capacity model, bottom-up CAPEX and OPEX, donor-source agreements and 3–5 letters of intent.'],['Gate 3','Before launch',20,'Working capital and launch','Facility qualified, validated methods, successful pilot batches, release specifications and export pathway confirmed.'],['Gate 4','Before Phase 2',25,'Phase-2 expansion','Repeat batches on target, paid repeat orders, positive product contribution and cash runway. Funded from cash flow or backup funding.']];
+let gi=0;function drawG(){$('#gates').innerHTML=G.map((g,i)=>`<button class="gate" role="tab" aria-selected="${i===gi}" data-i="${i}"><small>${g[0]} · ${g[1]}</small><b>${fm(g[2])}</b><span class="small">${g[3]}</span></button>`).join('');$('#gview').innerHTML=`<p style="color:#fff;font-weight:600;margin-bottom:6px">${G[gi][0]}: evidence required before release</p><p class="mut">${G[gi][4]}</p>`}
+$('#gates').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){gi=+b.dataset.i;drawG()}});
+
+/* risks */
+const RK=[['Regulatory delays (India and export markets)','High','Medium','Early CDSCO engagement, regulatory expertise, research-use launch first'],['Customer adoption vs established brands','High','Medium','Paid evaluation batches, CoA-backed specifications, LOIs before Gate 2'],['Sales below the ramp-up plan','High','Medium','Base case at 85% sell-through; downside cases tested'],['Loss-making advanced products','Medium','High','Phase-3 products only when unit cost is below 60% of net price'],['Cold-chain failure or customs hold','High','Medium','Qualified lanes, 10+ day shippers, transit insurance'],['Export restriction on immune cells','High','Medium','ICMR and export-authority opinion before launch; India sales first'],['iPSC patent and licensing exposure','Medium','Medium','Licensed reprogramming technology; ₹0.7 crore a year budget'],['Price competition','Medium','High','Compete on quality, breadth and service, not price alone'],['Capital overrun','High','Medium','Phased release of capital against gates'],['Talent shortage','Medium','Medium','Training programmes, partnerships with institutes'],['Biological source or consent failure','High','Low','Institutional agreements, informed consent, traceability'],['Yield, batch failure or over-expansion','High','Medium','Process validation; 7 launch products; Phases 2–3 after Gate 4'],['Working-capital shortfall','High','Medium','Customer deposits, credit controls, contingency funding']];
+let rf='all';const chip=x=>`<span class="lvl ${x.toLowerCase()}">${x}</span>`;
+function drawRisk(){$('#risk').innerHTML=RK.filter(r=>rf==='all'||r[1]===rf).map(r=>`<tr><td>${r[0]}</td><td>${chip(r[1])}</td><td>${chip(r[2])}</td><td>${r[3]}</td></tr>`).join('');$$('#rf button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===rf))}
+$('#rf').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){rf=b.dataset.f;drawRisk()}});drawRisk();
+$$('[data-topic]').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>{$('#ft').value=a.dataset.topic},0)));
+drawMoney();drawF();drawPL();drawSc();drawVal();drawBars2();drawG();
+
+drawCells();route();vids();
+}
+</script>
+</body>
+</html>
