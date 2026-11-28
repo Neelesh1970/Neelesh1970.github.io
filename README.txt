@@ -1,14 +1,14 @@
-StemDomain Research – Website source code
-=========================================
+StemDomain Research – Website source code (updated 28 November 2026)
+====================================================================
 
 Contents
   index.html   The complete website (all pages, styles and scripts in one file)
-  img/         Photos and logo
+  img/         Logo, photos and leadership portraits
   vid/         Banner videos (.mp4) and their first-frame posters (.jpg)
 
 How to view
   Open index.html in any modern browser (Chrome, Edge, Safari, Firefox).
-  Pages are switched with links such as index.html#investors, #market, #financials.
+  Pages open with links such as index.html#team, #investors, #financials.
 
 How to put it online
   Upload the whole folder (index.html, img/ and vid/) to any web host,
